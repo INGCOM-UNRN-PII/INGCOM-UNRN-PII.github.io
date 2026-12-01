@@ -576,7 +576,7 @@ Dominar el Deque no es saber qué métodos llamar; es entender por qué `(i - 1)
 
 ## Próximo paso
 
-Ahora que dominás el acceso por ambos extremos, es momento de subir un nivel de complejidad. En el próximo capítulo, [Colas de prioridad](colas_priority.md), veremos qué pasa cuando el orden de salida ya no depende de por dónde entró el dato, sino de su valor intrínseco.
+Ahora que dominás el acceso por ambos extremos, es momento de subir un nivel de complejidad. En el próximo capítulo, [Colas de prioridad](colas_prioridad.md), veremos qué pasa cuando el orden de salida ya no depende de por dónde entró el dato, sino de su valor intrínseco.
 
 ## 1. Formalización Algebraica del Deque (Doble Punta)
 

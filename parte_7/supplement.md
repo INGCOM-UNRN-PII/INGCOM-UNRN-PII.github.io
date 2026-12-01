@@ -380,4 +380,4 @@ Con este conocimiento profundo, ya no sos un programador de código; sos un arqu
 
 ## Próximo paso
 
-Con esta base teórica y práctica masiva, estás listo para profundizar en la implementación de secuencia más ubicua del planeta: [Arreglos](arreglos.md), donde veremos cómo Java aplica estos conceptos en su API estándar.
+Con esta base teórica y práctica masiva, estás listo para profundizar en la implementación de secuencia más ubicua del planeta: [Arreglos](../parte_6/secuencias/arreglos.md), donde veremos cómo Java aplica estos conceptos en su API estándar.

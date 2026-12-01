@@ -71,7 +71,7 @@ Estos capítulos cumplen mejor un rol de contexto, consolidación o profundizaci
 Lo que sigue debajo es el **índice exhaustivo** del material. Sirve como mapa detallado de temas, subtemas y secciones específicas.
 :::
 
-## [Orígenes e Historia de Java](.\/01_origenes.md)
+## [Orígenes e Historia de Java](./01_origenes.md)
   * [El Nacimiento de Java: El Green Project](01_origenes.md)
     * [El contexto: Sun Microsystems y los años 90](01_origenes.md)
     * [El Green Team y el proyecto secreto](01_origenes.md)
@@ -108,7 +108,7 @@ Lo que sigue debajo es el **índice exhaustivo** del material. Sirve como mapa d
   * [Referencias Bibliográficas](01_origenes.md)
   * [Ejercicios](01_origenes.md)
 
-## [Características del Lenguaje Java](.\/02_lenguaje.md)
+## [Características del Lenguaje Java](./02_lenguaje.md)
   * [Lenguaje de Propósito General](02_lenguaje.md)
     * [¿Qué significa "propósito general"?](02_lenguaje.md)
     * [Aplicaciones donde Java es utilizado](02_lenguaje.md)
@@ -133,7 +133,7 @@ Lo que sigue debajo es el **índice exhaustivo** del material. Sirve como mapa d
   * [Referencias Bibliográficas](02_lenguaje.md)
   * [Ejercicios](02_lenguaje.md)
 
-## [Tipos de Datos en Java](.\/03_tipos_de_datos.md)
+## [Tipos de Datos en Java](./03_tipos_de_datos.md)
   * [Declaración de Variables](03_tipos_de_datos.md)
     * [Ejemplos de Declaración](03_tipos_de_datos.md)
     * [Convención de Nombres](03_tipos_de_datos.md)
@@ -193,7 +193,7 @@ Lo que sigue debajo es el **índice exhaustivo** del material. Sirve como mapa d
   * [Ejercicios de Aplicación](03_tipos_de_datos.md)
   * [Referencias Bibliográficas](03_tipos_de_datos.md)
 
-## [Métodos en Java](.\/04_metodos.md)
+## [Métodos en Java](./04_metodos.md)
   * [¿Por qué usar métodos?](04_metodos.md)
   * [Anatomía de un Método](04_metodos.md)
     * [Sintaxis General](04_metodos.md)
@@ -239,13 +239,13 @@ Lo que sigue debajo es el **índice exhaustivo** del material. Sirve como mapa d
     * [Limitar la Cantidad de Parámetros](04_metodos.md)
   * [Referencias Bibliográficas](04_metodos.md)
 
-## [Varargs: Cantidad Variable de Argumentos](.\/04b_varargs.md)
+## [Varargs: Cantidad Variable de Argumentos](./04b_varargs.md)
   * [Varargs: Cantidad Variable de Argumentos](04b_varargs.md)
     * [Sintaxis y Uso](04b_varargs.md)
     * [Implementación Interna](04b_varargs.md)
     * [Restricciones](04b_varargs.md)
 
-## [Sintaxis de Java: Control de Flujo](.\/05_sintaxis_control.md)
+## [Sintaxis de Java: Control de Flujo](./05_sintaxis_control.md)
   * [Lógica Booleana y Cortocircuito](05_sintaxis_control.md)
     * [Operadores Relacionales](05_sintaxis_control.md)
     * [Operadores Lógicos](05_sintaxis_control.md)
@@ -277,7 +277,7 @@ Lo que sigue debajo es el **índice exhaustivo** del material. Sirve como mapa d
   * [Ejercicios de Nivel Universitario](05_sintaxis_control.md)
   * [Referencias Bibliográficas](05_sintaxis_control.md)
 
-## [Entrada y Salida de Datos](.\/06_entrada_salida.md)
+## [Entrada y Salida de Datos](./06_entrada_salida.md)
   * [¿Qué es un Stream?](06_entrada_salida.md)
   * [Arquitectura de los Flujos de Sistema](06_entrada_salida.md)
     * [Los Tres Flujos Estándar](06_entrada_salida.md)
@@ -318,7 +318,7 @@ Lo que sigue debajo es el **índice exhaustivo** del material. Sirve como mapa d
   * [Ejercicios](06_entrada_salida.md)
   * [Referencias Bibliográficas](06_entrada_salida.md)
 
-## [Guía Práctica de Gradle](.\/07_gradle.md)
+## [Guía Práctica de Gradle](./07_gradle.md)
   * [Introducción](07_gradle.md)
   * [¿Qué es Gradle?](07_gradle.md)
     * [Comparación con Make (de C)](07_gradle.md)
@@ -417,7 +417,7 @@ Lo que sigue debajo es el **índice exhaustivo** del material. Sirve como mapa d
   * [Resumen](07_gradle.md)
   * [Ejercicios de Práctica](07_gradle.md)
 
-## [Testing con JUnit 5](.\/08_junit.md)
+## [Testing con JUnit 5](./08_junit.md)
   * [Del Testing Manual en C al Automatizado en Java](08_junit.md)
   * [JUnit: Framework de Testing para Java](08_junit.md)
     * [Historia breve](08_junit.md)
@@ -507,7 +507,7 @@ Lo que sigue debajo es el **índice exhaustivo** del material. Sirve como mapa d
   * [Resumen](08_junit.md)
   * [Ejercicios](08_junit.md)
 
-## [Arreglos en Java](.\/09_arreglos.md)
+## [Arreglos en Java](./09_arreglos.md)
   * [¿Qué es un Arreglo?](09_arreglos.md)
   * [Características Fundamentales](09_arreglos.md)
   * [Declaración de Arreglos](09_arreglos.md)
@@ -560,7 +560,7 @@ Lo que sigue debajo es el **índice exhaustivo** del material. Sirve como mapa d
     * [Comparación Java vs C](09_arreglos.md)
   * [Referencias Bibliográficas](09_arreglos.md)
 
-## [Excepciones en Java](.\/10_excepciones.md)
+## [Excepciones en Java](./10_excepciones.md)
   * [¿Qué es una excepción?](10_excepciones.md)
   * [El Problema del Manejo de Errores en C](10_excepciones.md)
     * [Valores de retorno especiales](10_excepciones.md)
@@ -621,7 +621,7 @@ Lo que sigue debajo es el **índice exhaustivo** del material. Sirve como mapa d
   * [Comparativa Final: C vs Java](10_excepciones.md)
   * [Ejercicios de Aplicación](10_excepciones.md)
 
-## [Fundamentos del Testing de Software](.\/11_testing.md)
+## [Fundamentos del Testing de Software](./11_testing.md)
   * [Del Testing Manual al Automatizado](11_testing.md)
     * [El Problema con el Testing Manual](11_testing.md)
     * [La Solución: Testing Automatizado](11_testing.md)
@@ -663,7 +663,7 @@ Lo que sigue debajo es el **índice exhaustivo** del material. Sirve como mapa d
   * [Ejercicios Conceptuales](11_testing.md)
   * [Referencias Bibliográficas](11_testing.md)
 
-## [Manejo de Archivos en Java](.\/12_archivos.md)
+## [Manejo de Archivos en Java](./12_archivos.md)
   * [¿Por qué necesitamos archivos?](12_archivos.md)
     * [Memoria RAM vs. Disco](12_archivos.md)
   * [Conceptos Fundamentales: Cómo funcionan los archivos](12_archivos.md)
@@ -720,7 +720,7 @@ Lo que sigue debajo es el **índice exhaustivo** del material. Sirve como mapa d
     * [Patrón Arrange-Act-Assert con Archivos](12_archivos.md)
   * [Referencias Bibliográficas](12_archivos.md)
 
-## [Memoria, Referencias y Mutabilidad](.\/13_memoria.md)
+## [Memoria, Referencias y Mutabilidad](./13_memoria.md)
   * [Modelo de Memoria de la JVM](13_memoria.md)
     * [Stack (Pila de Ejecución)](13_memoria.md)
     * [Heap (Montículo)](13_memoria.md)

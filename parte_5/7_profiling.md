@@ -915,7 +915,7 @@ En dispositivos móviles o sistemas embebidos, este tipo de ineficiencias no sol
 
 ## Próximo paso
 
-Con las herramientas de medición en tu cinturón, ya podés aventurarte a comparar representaciones de datos con rigor. Pasemos a estudiar las [Secuencias](secuencias/indice.md), donde aplicaremos todo esto para entender por qué un arreglo es, a veces, invencible.
+Con las herramientas de medición en tu cinturón, ya podés aventurarte a comparar representaciones de datos con rigor. Pasemos a estudiar las [Secuencias](../parte_6/secuencias/indice.md), donde aplicaremos todo esto para entender por qué un arreglo es, a veces, invencible.
 
 ## 10. PROFILING EN SISTEMAS DISTRIBUIDOS: El desafío de la visibilidad
 
@@ -1231,4 +1231,4 @@ Controla el tamaño máximo de bytecode que un método puede tener para ser cand
 
 ## Próximo paso
 
-Con las herramientas de medición en tu cinturón y el conocimiento profundo de cómo la JVM interactúa con el hardware, ya podés aventurarte a comparar representaciones de datos con rigor científico. Pasemos a estudiar las [Secuencias](secuencias/indice.md), donde aplicaremos todo este arsenal para entender por qué, a pesar de lo que dicen los libros de teoría, un simple arreglo suele ser la estructura de datos más poderosa del mundo real.
+Con las herramientas de medición en tu cinturón y el conocimiento profundo de cómo la JVM interactúa con el hardware, ya podés aventurarte a comparar representaciones de datos con rigor científico. Pasemos a estudiar las [Secuencias](../parte_6/secuencias/indice.md), donde aplicaremos todo este arsenal para entender por qué, a pesar de lo que dicen los libros de teoría, un simple arreglo suele ser la estructura de datos más poderosa del mundo real.

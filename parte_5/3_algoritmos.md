@@ -27,7 +27,7 @@ En estructuras de datos no alcanza con decir “funciona”. También hace falta
 :::{note} Hoja de ruta del capítulo
 **Objetivo.** Instalar un modelo de costo simple y reusable para comparar operaciones sobre estructuras de datos.
 
-**Prerrequisitos.** Conviene haber leído [Tipos Abstractos de Datos](adt.md), porque el análisis cobra sentido cuando ya está claro qué operación se quiere implementar.
+**Prerrequisitos.** Conviene haber leído [Tipos Abstractos de Datos](2_tipos_abstractos.md), porque el análisis cobra sentido cuando ya está claro qué operación se quiere implementar.
 
 **Desarrollo.** El capítulo introduce tamaño de entrada, notación O, Theta y Omega, distingue mejor caso, peor caso y costo amortizado, y cierra con criterios prácticos para comparar implementaciones sin perder el foco del problema.
 :::
@@ -500,4 +500,4 @@ Demostrá formalmente que una función $T(n)=a n+b$ pertenece a $\Theta(n)$ y ap
 
 ## Próximo paso
 
-Para seguir, conviene entrar a [Secuencias](secuencias/indice.md), donde estas herramientas empiezan a aplicarse sobre la familia lineal más general.
+Para seguir, conviene entrar a [Secuencias](../parte_6/secuencias/indice.md), donde estas herramientas empiezan a aplicarse sobre la familia lineal más general.

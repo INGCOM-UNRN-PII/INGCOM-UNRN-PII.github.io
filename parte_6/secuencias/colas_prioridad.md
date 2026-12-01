@@ -22,7 +22,7 @@ Este capítulo profundiza en la formalización matemática del TAD, las estructu
 :::{note} Hoja de ruta del capítulo
 **Objetivo.** Entender la cola de prioridad como TAD y dominar la mecánica interna de los heaps como su implementación estándar.
 
-**Prerrequisitos.** Conviene haber leído [Deques](deques.md) y tener presente el marco de [Análisis de algoritmos](../algoritmos.md).
+**Prerrequisitos.** Conviene haber leído [Deques](deques.md) y tener presente el marco de [Análisis de algoritmos](../../parte_5/3_algoritmos.md).
 
 **Desarrollo.** Primero se define el TAD y su formalismo. Luego se analiza el heap binario, sus algoritmos y variantes avanzadas. Se cierra con consideraciones de hardware, aplicaciones industriales y ejercicios de alta complejidad.
 :::

@@ -62,7 +62,7 @@ Estos capítulos sirven mejor como consolidación, extensión o segunda lectura:
 Lo que sigue debajo es el **índice exhaustivo** del material. Sirve para navegar temas y subtemas puntuales una vez que ya tenés el mapa general de la parte.
 :::
 
-## [Fundamentos de la Programación Orientada a Objetos](.\/01_oop_fundamentos.md)
+## [Fundamentos de la Programación Orientada a Objetos](./01_oop_fundamentos.md)
   * [Introducción: La transición de paradigma](01_oop_fundamentos.md)
     * [El paradigma estructurado (Un pequeño flashback a Programación 1)](01_oop_fundamentos.md)
     * [Los límites del paradigma estructurado](01_oop_fundamentos.md)
@@ -106,7 +106,7 @@ Lo que sigue debajo es el **índice exhaustivo** del material. Sirve para navega
   * [Lecturas Recomendadas](01_oop_fundamentos.md)
   * [Ejercicios](01_oop_fundamentos.md)
 
-## [Encapsulamiento y Relaciones entre Objetos](.\/02_oop_relaciones.md)
+## [Encapsulamiento y Relaciones entre Objetos](./02_oop_relaciones.md)
   * [Encapsulamiento: Protegiendo el Estado](02_oop_relaciones.md)
     * [¿Qué es el Encapsulamiento?](02_oop_relaciones.md)
     * [Fusión de Datos y Comportamiento](02_oop_relaciones.md)
@@ -141,7 +141,7 @@ Lo que sigue debajo es el **índice exhaustivo** del material. Sirve para navega
     * [Cardinalidad y UML](02_oop_relaciones.md)
     * [Ejercicio Integrador](02_oop_relaciones.md)
 
-## [Sintaxis de Clases y Objetos](.\/03_sintaxis_clases.md)
+## [Sintaxis de Clases y Objetos](./03_sintaxis_clases.md)
   * [Bloque 1: De la "Burbuja" al Código](03_sintaxis_clases.md)
     * [La Estructura de una Clase en Java](03_sintaxis_clases.md)
     * [Componentes de una Clase](03_sintaxis_clases.md)
@@ -171,7 +171,7 @@ Lo que sigue debajo es el **índice exhaustivo** del material. Sirve para navega
   * [Próximos Pasos](03_sintaxis_clases.md)
   * [Ejercicios](03_sintaxis_clases.md)
 
-## [Herencia y Polimorfismo Conceptual](.\/04_oop_herencia_polimorfismo.md)
+## [Herencia y Polimorfismo Conceptual](./04_oop_herencia_polimorfismo.md)
   * [Herencia: Especialización y Generalización](04_oop_herencia_polimorfismo.md)
     * [¿Qué es la Herencia?](04_oop_herencia_polimorfismo.md)
     * [Analogía: La Taxonomía Biológica](04_oop_herencia_polimorfismo.md)
@@ -217,7 +217,7 @@ Lo que sigue debajo es el **índice exhaustivo** del material. Sirve para navega
     * [Principios SOLID](04_oop_herencia_polimorfismo.md)
   * [Ejercicios](04_oop_herencia_polimorfismo.md)
 
-## [Herencia y Polimorfismo en Java](.\/05_herencia_polimorfismo.md)
+## [Herencia y Polimorfismo en Java](./05_herencia_polimorfismo.md)
   * [Herencia: Extendiendo Clases](05_herencia_polimorfismo.md)
     * [¿Qué es la Herencia?](05_herencia_polimorfismo.md)
     * [¿Por Qué Usar Herencia?](05_herencia_polimorfismo.md)
@@ -253,7 +253,7 @@ Lo que sigue debajo es el **índice exhaustivo** del material. Sirve para navega
     * [Polimorfismo](05_herencia_polimorfismo.md)
   * [Ejercicios](05_herencia_polimorfismo.md)
 
-## [Excepciones Orientadas a Objetos](.\/06_excepciones.md)
+## [Excepciones Orientadas a Objetos](./06_excepciones.md)
   * [Las Excepciones son Objetos](06_excepciones.md)
     * [Throwable: La Raíz de la Jerarquía](06_excepciones.md)
     * [Herencia en Excepciones](06_excepciones.md)
@@ -300,7 +300,7 @@ Lo que sigue debajo es el **índice exhaustivo** del material. Sirve para navega
     * [Buenas Prácticas](06_excepciones.md)
   * [Ejercicios](06_excepciones.md)
 
-## [Colecciones en Java](.\/07_colecciones_genericos.md)
+## [Colecciones en Java](./07_colecciones_genericos.md)
   * [El Problema con los Arreglos](07_colecciones_genericos.md)
     * [Limitaciones de los Arreglos](07_colecciones_genericos.md)
     * [La Solución: El Framework de Colecciones](07_colecciones_genericos.md)

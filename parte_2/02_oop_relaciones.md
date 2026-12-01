@@ -1180,7 +1180,7 @@ En este capítulo viste los **conceptos fundamentales** de encapsulamiento y rel
 
 :::{seealso}
 - {ref}`fundamentos-de-la-programacion-orientada-a-objetos`: Conceptos básicos de OOP
-- [Guía de PlantUML](guia_plantUML.md) para diagramas de clases
+- [Guía de PlantUML](../guias/guia_plantUML.md) para diagramas de clases
 :::
 
 ---
