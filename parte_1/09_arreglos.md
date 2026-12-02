@@ -624,13 +624,20 @@ En Java, las variables de arreglo son **referencias** (conceptualmente similares
 
 Una **referencia** es un valor que indica la ubicación de un objeto en memoria. Cuando declarás `int[] numeros`, la variable `numeros` no contiene el arreglo en sí, sino una referencia (dirección de memoria) hacia donde está el arreglo en el _heap_.
 
-```{figure} 09/arreglo_memoria.svg
-:label: fig-arreglo-memoria
-:align: center
-:width: 90%
+La variable `numeros` llega por una flecha al arreglo con sus cinco elementos en la [](#fig-arreglo-memoria).
 
-Representación de un arreglo en memoria: la variable (referencia) vive en el Stack, mientras que el arreglo con sus datos vive en el Heap.
-```
+:::{dibu}
+:caption: Variable local que referencia un arreglo de cinco enteros.
+:label: fig-arreglo-memoria
+:width: 76%
+
+type: object_heap
+frames:
+  - function: main
+    vars: [{name: numeros, type: "int[]", ref: A}]
+objects:
+  - {id: A, type: "int[]", elements: [10, 20, 30, 40, 50]}
+:::
 
 **Analogía**: pensá en la referencia como la dirección de una casa. La variable `numeros` contiene la dirección "Calle 123", pero la casa (el arreglo) está en esa dirección, no dentro de la variable.
 
@@ -655,13 +662,24 @@ La diferencia principal es que en Java no podés hacer aritmética de punteros n
 
 Cuando asignás un arreglo a otra variable, **no se copian los datos**. Solo se copia la referencia, por lo que ambas variables terminan apuntando al mismo arreglo en memoria. Esto se llama crear un **alias**.
 
-```{figure} 09/referencias_copia.svg
-:label: fig-referencias-copia
-:align: center
-:width: 85%
+En la [](#fig-referencias-copia), las flechas de `original` y `alias` llegan al mismo arreglo. La flecha de `copia` llega a un arreglo independiente.
 
-Diferencia entre asignación de referencias (alias) y copia real de arreglos.
-```
+:::{dibu}
+:caption: Un arreglo compartido por dos variables y una copia independiente.
+:label: fig-referencias-copia
+:width: 86%
+
+type: object_heap
+frames:
+  - function: main
+    vars:
+      - {name: original, type: "int[]", ref: A}
+      - {name: alias, type: "int[]", ref: A}
+      - {name: copia, type: "int[]", ref: B}
+objects:
+  - {id: A, type: "int[]", elements: [100, 2, 3]}
+  - {id: B, type: "int[]", elements: [1, 2, 3]}
+:::
 
 ```{code} java
 :caption: Asignación de referencias - creando un alias
@@ -960,18 +978,45 @@ Java permite crear **arreglos de arreglos**, que se usan comúnmente para repres
 
 Técnicamente, Java no tiene "arreglos multidimensionales" verdaderos como otros lenguajes. Lo que tiene son **arreglos cuyos elementos son otros arreglos**. Una matriz `int[][]` es un arreglo de `int[]`.
 
-```{figure} 09/matriz_memoria.svg
-:label: fig-matriz-memoria
-:align: center
-:width: 85%
+En la [](#fig-matriz-memoria), ubicá `matriz[1][2]` siguiendo la referencia de índice 1 y buscando la celda 2 de esa fila.
 
-Representación de una matriz en memoria: un arreglo principal contiene referencias a arreglos individuales (las filas).
-```
+:::{dibu}
+:caption: Arreglo exterior y tres filas de una matriz rectangular de Java.
+:label: fig-matriz-memoria
+:width: 88%
+
+type: matrix
+variant: java
+name: matriz
+values: [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+highlight: [[1, 2]]
+zones: true
+:::
 
 Esta arquitectura tiene implicaciones importantes:
 - Cada fila es un arreglo independiente en memoria.
 - Las filas pueden tener diferentes tamaños (arreglos irregulares).
 - Acceder a un elemento requiere dos accesos a memoria (primero la fila, luego el elemento).
+
+Al copiar una matriz con `int[][] copia = matriz.clone()`, el arreglo exterior es nuevo. Sus celdas todavía apuntan a las mismas filas. La [](#fig-copia-superficial-matriz) muestra por qué escribir `copia[0][0] = 9` también cambia lo que se lee en `matriz[0][0]`.
+
+:::{dibu}
+:caption: Dos arreglos exteriores comparten las filas después de clonar la matriz.
+:label: fig-copia-superficial-matriz
+:width: 90%
+
+type: object_heap
+frames:
+  - function: main
+    vars:
+      - {name: matriz, type: "int[][]", ref: M}
+      - {name: copia, type: "int[][]", ref: C}
+objects:
+  - {id: M, type: "int[][]", elements: [{ref: F0}, {ref: F1}]}
+  - {id: C, type: "int[][]", elements: [{ref: F0}, {ref: F1}]}
+  - {id: F0, type: "int[]", elements: [9, 2]}
+  - {id: F1, type: "int[]", elements: [3, 4]}
+:::
 
 (declaracion-y-creacion-de-matrices)=
 ### Declaración y Creación de Matrices
@@ -1116,6 +1161,20 @@ int[][] pascal = {
     {1, 3, 3, 1}
 };
 ```
+
+La [](#fig-filas-java-null-vacia) distingue una fila `null` de una fila vacía. En la primera, consultar `length` lanza `NullPointerException`. En la segunda, `length` vale 0.
+
+:::{dibu}
+:caption: Filas de distinto largo, una referencia nula y un arreglo vacío.
+:label: fig-filas-java-null-vacia
+:width: 88%
+
+type: matrix
+variant: java
+name: filas
+values: [[1, 2, 3], [4], null, []]
+zones: true
+:::
 
 **Casos de uso de matrices irregulares:**
 - Triángulo de Pascal (como arriba)

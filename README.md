@@ -41,6 +41,15 @@ Este portal está construido utilizando [MyST Markdown](https://mystmd.org/), lo
 - Bloques de ejercicios y soluciones desplegables.
 - Un robusto sistema de referencias cruzadas.
 
+## Alucard
+
+Para trabajar con bancos de preguntas o probar un bloque YAML de dibu con Alucard, usá `scripts/alucard.sh`. El lanzador usa `uv` y Python 3.11 o posterior. La revisión fijada trae el motor con soporte para los diagramas de Java.
+
+```bash
+./scripts/alucard.sh doctor
+./scripts/alucard.sh diagrama ejemplo.yaml --output-dir salida
+```
+
 ## Contribuciones
 
 Este repositorio se encuentra en desarrollo activo y admite aportes externos.

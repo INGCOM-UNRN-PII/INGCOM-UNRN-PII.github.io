@@ -737,12 +737,21 @@ Cada tipo de lazo tiene una semántica específica según el punto de evaluació
 - **Lazo `while`**: cuando se repite mientras una condición sea verdadera (evaluación al inicio)
 - **Lazo `do-while`**: cuando se necesita al menos una ejecución (evaluación al final)
 
-```{figure} 05/comparacion_lazos.svg
-:label: fig-comparacion-lazos
-:width: 95%
+Si `i` empieza en 3 y la condición es `i < 3`, `for` y `while` salen antes de procesar el primer valor. En el `do-while`, seguí el camino desde el inicio en la [](#fig-comparacion-lazos). El cuerpo se ejecuta una vez antes de evaluar la condición.
 
-Comparación del flujo de ejecución entre for, while y do-while. Observá cuándo se evalúa la condición en cada caso.
-```
+:::{dibu}
+:caption: Un lazo do-while con una condición falsa en la primera evaluación.
+:label: fig-comparacion-lazos
+:width: 48%
+
+type: flowchart
+steps:
+  - "int i = 3"
+  - doWhile: "i < 3"
+    do:
+      - "procesar(i)"
+      - "i++"
+:::
 
 (el-lazo-for)=
 ### El Lazo `for`

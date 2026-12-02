@@ -556,13 +556,26 @@ La gestión de la destrucción varía según el lenguaje:
 - El programador no debe preocuparse por la liberación manual.
 - Común en lenguajes modernos como Java, Python, C#, Go.
 
-```{figure} 01/destruccion_garbage_collector.svg
-:label: fig-destruccion-garbage-collector
-:align: center
-:width: 80%
+En el segundo instante de la [](#fig-destruccion-garbage-collector), el objeto permanece en el heap y queda marcado como inalcanzable. A partir de ese momento puede ser recolectado.
 
-Objeto sin referencias (huérfano) esperando ser recolectado por el Garbage Collector.
-```
+:::{dibu}
+:caption: Un objeto queda inalcanzable al perder su última referencia.
+:label: fig-destruccion-garbage-collector
+:width: 82%
+
+type: object_heap
+snapshots:
+  - label: referencia apunta al objeto
+    frames:
+      - {function: main, vars: [{name: referencia, type: Persona, ref: P}]}
+    objects:
+      - {id: P, type: Persona, fields: [{name: edad, type: int, value: 25}]}
+  - label: Después de referencia = null
+    frames:
+      - {function: main, vars: [{name: referencia, type: Persona, ref: null}]}
+    objects:
+      - {id: P, type: Persona, fields: [{name: edad, type: int, value: 25}]}
+:::
 
 :::{note} El destructor en Java
 La idea de que existe un comportamiento que será invocado en el momento de la 

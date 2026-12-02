@@ -325,19 +325,33 @@ Como se mencionó en {ref}`concepto-metodo`, los métodos pueden clasificarse se
 (puntero-this-java)=
 ### La referencia `this`
 
-La palabra clave `this` es una **referencia especial** que todo objeto tiene **a sí mismo**. Cuando un método se ejecuta, `this` apunta automáticamente al objeto sobre el cual se invocó el método.
+La palabra clave `this` da acceso al **objeto receptor** desde un constructor o un método de instancia. Cuando un método se ejecuta, `this` apunta automáticamente al objeto sobre el cual se invocó el método.
 
 **Conexión con el modelo de memoria:**
 
-Recordemos de la discusión sobre {ref}`concepto-objeto` que cada objeto tiene una **identidad** única. En términos de implementación, esa identidad corresponde a la **dirección de memoria** donde reside el objeto en el *Heap*. La palabra clave `this` es precisamente esa dirección: una referencia que el objeto tiene hacia sí mismo.
+Cada objeto tiene una **identidad** propia, como se explica en {ref}`concepto-objeto`. Durante una llamada, `this` permite acceder a los atributos del receptor.
 
-```{figure} 03/modelo_memoria_this.svg
+Mientras se ejecuta `saludar()`, `this` y `juan` apuntan al mismo objeto en la [](#fig-modelo-memoria-this).
+
+:::{dibu}
+:caption: El receptor this durante la llamada juan.saludar().
 :label: fig-modelo-memoria-this
-:align: center
-:width: 80%
+:width: 84%
 
-El puntero `this` como referencia al propio objeto en el Heap.
-```
+type: object_heap
+frames:
+  - function: main
+    vars: [{name: juan, type: Persona, ref: P}]
+  - function: saludar
+    params: [{name: this, type: Persona, ref: P}]
+objects:
+  - id: P
+    type: Persona
+    fields:
+      - {name: nombre, type: String, ref: S}
+      - {name: edad, type: int, value: 25}
+  - {id: S, type: String, value: Juan}
+:::
 
 (usos-this)=
 #### Usos Principales de `this`
@@ -497,13 +511,33 @@ El proceso de instanciación involucra varias operaciones internas:
 
 4. **Retorno de la referencia:** El operador `new` retorna una referencia (dirección de memoria) que se almacena en la variable.
 
-```{figure} 03/instanciacion_memoria.svg
-:label: fig-instanciacion-memoria
-:align: center
-:width: 85%
+Las dos llamadas a `new Persona(...)` crean dos objetos. Seguí las referencias `juan` y `maria` en la [](#fig-instanciacion-memoria).
 
-Modelo de memoria Stack/Heap durante la instanciación de múltiples objetos.
-```
+:::{dibu}
+:caption: Dos instancias de Persona con estado independiente.
+:label: fig-instanciacion-memoria
+:width: 86%
+
+type: object_heap
+frames:
+  - function: main
+    vars:
+      - {name: juan, type: Persona, ref: P1}
+      - {name: maria, type: Persona, ref: P2}
+objects:
+  - id: P1
+    type: Persona
+    fields:
+      - {name: nombre, type: String, ref: S1}
+      - {name: edad, type: int, value: 25}
+  - id: P2
+    type: Persona
+    fields:
+      - {name: nombre, type: String, ref: S2}
+      - {name: edad, type: int, value: 30}
+  - {id: S1, type: String, value: Juan}
+  - {id: S2, type: String, value: María}
+:::
 
 **Ejemplo completo de instanciación y uso:**
 

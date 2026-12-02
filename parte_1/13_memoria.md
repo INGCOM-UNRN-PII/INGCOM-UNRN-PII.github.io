@@ -27,12 +27,22 @@ Muchos bugs difíciles de encontrar están relacionados con cómo Java maneja la
 
 Cuando ejecutás un programa en C, el sistema operativo le asigna memoria directamente. En Java, tu programa corre dentro de la **JVM** (Java Virtual Machine), que actúa como intermediario. La JVM divide la memoria en varias regiones, pero las dos más importantes para nosotros son el **Stack** y el **Heap**.
 
-```{figure} 13/stack_heap_modelo.svg
-:label: fig-stack-heap-modelo
-:width: 95%
+Compará dónde aparecen el entero `edad` y las celdas del arreglo `numeros` en la [](#fig-stack-heap-modelo).
 
-Modelo de memoria de la JVM: Stack (variables locales y referencias) vs Heap (objetos y arreglos).
-```
+:::{dibu}
+:caption: Variables locales y un objeto alcanzado por referencia.
+:label: fig-stack-heap-modelo
+:width: 80%
+
+type: object_heap
+frames:
+  - function: metodo
+    vars:
+      - {name: edad, type: int, value: 25}
+      - {name: numeros, type: "int[]", ref: A}
+objects:
+  - {id: A, type: "int[]", elements: [1, 2, 3]}
+:::
 
 (stack-pila-de-ejecucion)=
 ### Stack (Pila de Ejecución)
@@ -190,13 +200,24 @@ System.out.println(arr1[0]);  // Imprime: 999 (¡arr1 también ve el cambio!)
 
 **Visualización:**
 
-```{figure} 13/primitivos_vs_referencias.svg
-:label: fig-primitivos-vs-referencias
-:align: center
-:width: 95%
+Al final del código, `a` conserva 10 y `arr1` permite leer el 999 escrito por `arr2`, como muestra la [](#fig-primitivos-vs-referencias).
 
-Asignar primitivos copia el valor; asignar referencias copia la dirección y deja un único arreglo compartido.
-```
+:::{dibu}
+:caption: Dos valores enteros independientes y dos referencias al mismo arreglo.
+:label: fig-primitivos-vs-referencias
+:width: 85%
+
+type: object_heap
+frames:
+  - function: main
+    vars:
+      - {name: a, type: int, value: 10}
+      - {name: b, type: int, value: 20}
+      - {name: arr1, type: "int[]", ref: A}
+      - {name: arr2, type: "int[]", ref: A}
+objects:
+  - {id: A, type: "int[]", elements: [999, 2, 3]}
+:::
 
 (el-valor-null)=
 ## El Valor `null`
@@ -303,7 +324,7 @@ El operador `==` tiene comportamiento diferente según el tipo de dato:
 
 **Para primitivos:** Compara los **valores**. ¿Son iguales 5 y 5? Sí.
 
-**Para referencias:** Compara las **direcciones de memoria**. ¿Apuntan al mismo objeto?
+**Para referencias:** comprueba si ambas apuntan al **mismo objeto** o si ambas valen `null`.
 
 ```{code} java
 :caption: El problema de == con referencias
@@ -322,13 +343,24 @@ System.out.println(a == c);  // true — misma dirección
 
 **Visualización:**
 
-```{figure} 13/comparacion_referencias_igualdad.svg
-:label: fig-comparacion-referencias-igualdad
-:align: center
-:width: 95%
+En la [](#fig-comparacion-referencias-igualdad), las flechas de `a` y `c` terminan en el mismo objeto y la de `b` termina en otro.
 
-Con referencias, `==` compara direcciones: `a` y `c` coinciden; `a` y `b` no.
-```
+:::{dibu}
+:caption: Igualdad de referencia con dos arreglos de contenido idéntico.
+:label: fig-comparacion-referencias-igualdad
+:width: 78%
+
+type: object_heap
+frames:
+  - function: main
+    vars:
+      - {name: a, type: "int[]", ref: A}
+      - {name: b, type: "int[]", ref: B}
+      - {name: c, type: "int[]", ref: A}
+objects:
+  - {id: A, type: "int[]", elements: [1, 2, 3]}
+  - {id: B, type: "int[]", elements: [1, 2, 3]}
+:::
 
 (comparar-contenido-de-arreglos)=
 ### Comparar contenido de arreglos
@@ -468,21 +500,52 @@ public static void main(String[] args) {
 (visualizacion-del-pasaje-de-referencias)=
 ### Visualización del Pasaje de Referencias
 
-```{figure} 13/pasaje_referencias_contenido.svg
+Identificá la celda que cambia y fijate dónde terminan ambas flechas en la [](#fig-pasaje-referencias-contenido).
+
+:::{dibu}
+:caption: Escritura a través del parámetro arr.
 :label: fig-pasaje-referencias-contenido
-:align: center
-:width: 95%
+:width: 88%
 
-Antes y durante `modificarContenido(numeros)`: el método recibe una copia de la dirección y ambos nombres apuntan al mismo arreglo.
-```
+type: object_heap
+snapshots:
+  - label: Al entrar a modificarContenido
+    frames:
+      - {function: main, vars: [{name: numeros, type: "int[]", ref: A}]}
+      - {function: modificarContenido, params: [{name: arr, type: "int[]", ref: A}]}
+    objects:
+      - {id: A, type: "int[]", elements: [1, 2, 3]}
+  - label: Después de arr[0] = 999
+    frames:
+      - {function: main, vars: [{name: numeros, type: "int[]", ref: A}]}
+      - {function: modificarContenido, params: [{name: arr, type: "int[]", ref: A}]}
+    objects:
+      - {id: A, type: "int[]", elements: [999, 2, 3]}
+:::
 
-```{figure} 13/pasaje_referencias_reasignacion.svg
+Seguí `arr` y `numeros` en los dos instantes de la [](#fig-pasaje-referencias-reasignacion).
+
+:::{dibu}
+:caption: Reasignación del parámetro arr a un arreglo nuevo.
 :label: fig-pasaje-referencias-reasignacion
-:align: center
-:width: 95%
+:width: 88%
 
-Reasignar `arr` cambia solo la copia local: `numeros` sigue con el arreglo viejo y el arreglo nuevo puede quedar sin referencias al terminar el método.
-```
+type: object_heap
+snapshots:
+  - label: Al entrar a intentarReasignar
+    frames:
+      - {function: main, vars: [{name: numeros, type: "int[]", ref: A}]}
+      - {function: intentarReasignar, params: [{name: arr, type: "int[]", ref: A}]}
+    objects:
+      - {id: A, type: "int[]", elements: [1, 2, 3]}
+  - label: Después de asignar el nuevo arreglo a arr
+    frames:
+      - {function: main, vars: [{name: numeros, type: "int[]", ref: A}]}
+      - {function: intentarReasignar, params: [{name: arr, type: "int[]", ref: B}]}
+    objects:
+      - {id: A, type: "int[]", elements: [1, 2, 3]}
+      - {id: B, type: "int[]", elements: [100, 200, 300]}
+:::
 
 (13-comparacion-con-c)=
 ### Comparación con C
@@ -725,13 +788,6 @@ Para optimizar memoria, Java mantiene un **String Pool** (también llamado Strin
 
 Cuando escribís un literal de String (texto entre comillas), Java primero busca en el pool. Si ya existe ese String, te da una referencia al existente. Si no existe, lo crea en el pool.
 
-```{figure} 13/string_pool.svg
-:label: fig-string-pool
-:width: 90%
-
-String Pool e inmutabilidad: cómo Java optimiza el uso de Strings en memoria.
-```
-
 ```{code} java
 :caption: Cómo funciona el String Pool
 
@@ -744,15 +800,24 @@ System.out.println(s1 == s3);  // false (s3 es objeto diferente, no está en el 
 System.out.println(s1.equals(s3));  // true (mismo contenido)
 ```
 
-**Visualización:**
+Compará el contenido de los objetos y el destino de cada flecha en la [](#fig-string-pool-referencias).
 
-```{figure} 13/string_pool_referencias.svg
+:::{dibu}
+:caption: Dos literales comparten una instancia y new String crea otra.
 :label: fig-string-pool-referencias
-:align: center
-:width: 95%
+:width: 80%
 
-En el String Pool, `s1` y `s2` comparten la referencia al mismo literal; `s3` apunta a un objeto separado creado con `new String(...)`.
-```
+type: object_heap
+frames:
+  - function: main
+    vars:
+      - {name: s1, type: String, ref: A}
+      - {name: s2, type: String, ref: A}
+      - {name: s3, type: String, ref: B}
+objects:
+  - {id: A, type: String, value: Hola, group: String Pool}
+  - {id: B, type: String, value: Hola}
+:::
 
 **¿Cuándo usar `new String()`?**
 Casi nunca. Usar `new String("texto")` crea un objeto innecesario fuera del pool. El uso principal es en casos muy específicos de performance o cuando necesitás explícitamente un objeto nuevo (raro).

@@ -522,13 +522,31 @@ Entender cómo se pasan los datos a los métodos es fundamental para evitar erro
 
 Sin embargo, hay un matiz importante que depende de si el dato es un tipo primitivo o una referencia.
 
-```{figure} 04/pasaje_parametros.svg
+Compará las variables de cada marco y seguí las flechas en la [](#fig-pasaje-parametros).
+
+:::{dibu}
+:caption: Copia de un entero y copia de una referencia al pasar argumentos.
 :label: fig-pasaje-parametros
-:align: center
 :width: 90%
 
-Diferencia entre pasaje de primitivos (copia de valor) y referencias (copia de dirección).
-```
+type: object_heap
+snapshots:
+  - label: Después de duplicar el parámetro
+    frames:
+      - function: main
+        vars: [{name: valor, type: int, value: 10}]
+      - function: duplicar
+        params: [{name: numero, type: int, value: 20}]
+    objects: []
+  - label: Después de modificar el contenido
+    frames:
+      - function: main
+        vars: [{name: texto, type: StringBuilder, ref: A}]
+      - function: modificarContenido
+        params: [{name: sb, type: StringBuilder, ref: A}]
+    objects:
+      - {id: A, type: StringBuilder, value: original modificado}
+:::
 
 (pasaje-de-tipos-primitivos)=
 ### Pasaje de Tipos Primitivos
@@ -751,13 +769,25 @@ Cada **stack frame** (marco de pila) almacena toda la información necesaria par
 
 - **Referencia al pool de constantes**: Información de la clase que permite resolver nombres de métodos y campos.
 
-```{figure} 04/stack_frames.svg
+Mientras se calcula el resultado de `metodoB`, los marcos de los llamadores siguen en la pila, como muestra la [](#fig-stack-frames).
+
+:::{dibu}
+:caption: Pila de llamadas mientras se ejecuta metodoB.
 :label: fig-stack-frames
-:align: center
 :width: 80%
 
-Stack de llamadas mostrando los frames de métodos anidados.
-```
+type: call_stack
+showAddresses: false
+showTypes: true
+frames:
+  - function: main
+  - function: metodoA
+    params: [{name: x, type: int, value: 5}]
+    returnTo: main
+  - function: metodoB
+    params: [{name: n, type: int, value: 6}]
+    returnTo: metodoA
+:::
 
 (el-ciclo-de-vida-de-un-frame)=
 ### El Ciclo de Vida de un Frame
@@ -779,12 +809,12 @@ El siguiente ejemplo muestra paso a paso cómo se construye y destruye la pila d
 
 public static void main(String[] args) {
     int resultado = metodoA(5);      // 1. Se crea frame para main
-    System.out.println(resultado);   // 5. Continúa main con resultado = 22
+    System.out.println(resultado);   // 5. Continúa main con resultado = 32
 }                                    // 6. Se destruye frame de main
 
 public static int metodoA(int x) {
     int y = metodoB(x + 1);          // 2. Se crea frame para metodoA (x=5)
-    return y * 2;                    // 4. metodoA calcula 11*2=22 y retorna
+    return y * 2;                    // 4. metodoA calcula 16*2=32 y retorna
 }                                    // Su frame se destruye
 
 public static int metodoB(int n) {
@@ -799,8 +829,8 @@ El estado de la pila en cada momento:
 | 1 | `main` llama a `metodoA(5)` | `metodoA` ← `main` |
 | 2 | `metodoA` llama a `metodoB(6)` | `metodoB` ← `metodoA` ← `main` |
 | 3 | `metodoB` retorna 16 | `metodoA` ← `main` |
-| 4 | `metodoA` retorna 22 | `main` |
-| 5 | `main` imprime 22 | `main` |
+| 4 | `metodoA` retorna 32 | `main` |
+| 5 | `main` imprime 32 | `main` |
 | 6 | `main` termina | (pila vacía) |
 
 (recursion-y-stackoverflowerror)=
