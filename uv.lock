@@ -236,7 +236,7 @@ wheels = [
 
 [[package]]
 name = "programacion-ii-scripts"
-version = "0.1.0"
+version = "2027-A.0"
 source = { virtual = "." }
 
 [package.optional-dependencies]

@@ -1,6 +1,6 @@
 [project]
 name = "programacion-ii-scripts"
-version = "0.1.0"
+version = "2027-A.0"
 description = "Automation scripts for Programación II course materials site"
 readme = "README.md"
 requires-python = ">=3.9"
