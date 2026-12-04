@@ -500,11 +500,11 @@ void testMultiplesOperaciones() {
 ```
 
 :::{warning}
-Si tu test tiene múltiples llamadas al código bajo prueba, probablemente debas dividirlo en varios tests independientes. Ver regla {ref}`regla-0x4002`.
+Si tu test tiene múltiples llamadas al código bajo prueba, probablemente debas dividirlo en varios tests independientes. Ver regla {ref}`regla-0x4001-unico-act`.
 :::
 
-(regla-0x4002)=
-### `0x4002` - Un único Act: Una llamada a método por cada caso de prueba
+(regla-0x4001-unico-act)=
+### `0x4001.1` - Un único Act: Una llamada a método por cada caso de prueba
 
 Esta sub-regla es fundamental dentro de la fase Act de AAA:
 

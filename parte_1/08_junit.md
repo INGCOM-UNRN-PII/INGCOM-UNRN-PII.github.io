@@ -811,7 +811,7 @@ setUp() → testCalcularPromedio... → (fin test)
 setUp() → testCalcularSuma... → (fin test)
 ```
 
-Cada test recibe los datos frescos, garantizando la {ref}`regla-0x4005` (tests independientes).
+Cada test recibe los datos frescos, garantizando la {ref}`regla-0x4004` (tests independientes).
 
 #### `@AfterEach`
 
@@ -890,7 +890,7 @@ public class ProcesadorDatosTest {
 - Solo usar con datos de **solo lectura** para mantener independencia de tests
 
 :::{warning}
-Tené cuidado con `\@BeforeAll`: si los datos compartidos son modificables, podés violar la {ref}`regla-0x4005` (independencia de tests). Usalo solo para datos inmutables o de solo lectura.
+Tené cuidado con `\@BeforeAll`: si los datos compartidos son modificables, podés violar la {ref}`regla-0x4004` (independencia de tests). Usalo solo para datos inmutables o de solo lectura.
 :::
 
 #### `\@AfterAll`
@@ -1312,10 +1312,10 @@ void testCalcular_ConNumeroImpar_RetornaTriple() {
 
 **Alternativa para datos múltiples:** Tests parametrizados (ver sección siguiente).
 
-(regla-0x4005-tests-independientes)=
-### Regla 0x4005: Tests independientes
+(regla-0x4004-tests-independientes)=
+### Regla 0x4004: Tests independientes
 
-{ref}`regla-0x4005` requiere que cada test sea completamente independiente:
+{ref}`regla-0x4004` requiere que cada test sea completamente independiente:
 
 ```java
 // ❌ Incorrecto: Estado compartido mutable
@@ -2183,7 +2183,7 @@ Acrónimo que resume las características de tests efectivos:
 
 **I - Independent (Independientes)**
 
-- Cada test se ejecuta en cualquier orden ({ref}`regla-0x4005`)
+- Cada test se ejecuta en cualquier orden ({ref}`regla-0x4004`)
 - No comparten estado mutable
 - Resultado no depende de otros tests
 
@@ -3194,7 +3194,7 @@ Este apunte cubrió la implementación práctica de testing con JUnit 5:
 4. **Assertions**: assertEquals, assertTrue, assertNull, assertArrayEquals, etc.
 5. **Excepciones**: Verificación con try-catch
 6. **Ciclo de vida**: `\@BeforeEach`, `\@AfterEach`, `\@BeforeAll`, `\@AfterAll`
-7. **Convenciones**: Reglas {ref}`regla-0x4000` a {ref}`regla-0x4005`
+7. **Convenciones**: Reglas {ref}`regla-0x4000` a {ref}`regla-0x4004`
 8. **Tests parametrizados**: `\@ParameterizedTest`, `\@ValueSource`, `\@CsvSource`
 9. **TDD en práctica**: Ejemplo completo con factorial
 10. **Estrategias con JUnit**: Implementación de valores límite y particiones

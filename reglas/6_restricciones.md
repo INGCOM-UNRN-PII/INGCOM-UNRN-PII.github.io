@@ -33,7 +33,7 @@ for (String nombre : nombres) {
 }
 ```
 
-:::{importan} En tests
+:::{important} En tests
 Esta regla no aplica a los tests, ya que `assertThrows` es sumamente mas compacta y expresiva.
 :::
 

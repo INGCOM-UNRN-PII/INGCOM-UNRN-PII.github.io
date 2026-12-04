@@ -603,7 +603,7 @@ Fijate que usamos `NullPointerException` para el caso null y `IllegalArgumentExc
 - `null` significa "no hay objeto", es la ausencia de un arreglo
 - Un arreglo vacío es un objeto válido, pero con cero elementos
 
-Usar excepciones específicas permite al código que atrapa decidir cómo manejar cada caso. Ver {ref}`regla-0x3006` y {ref}`regla-0x3007`.
+Usar excepciones específicas permite al código que atrapa decidir cómo manejar cada caso. Ver {ref}`regla-0x3004`, {ref}`regla-0x3005` y {ref}`regla-0x3006`.
 
 :::{tip} Lanzamiento Temprano (Fail Fast)
 Validá las precondiciones lo antes posible en el método. Es mejor fallar rápido con un mensaje claro ("El arreglo no puede ser null") que fallar después con un error confuso (`NullPointerException` sin contexto al intentar acceder a `numeros.length`).
@@ -1192,7 +1192,7 @@ if (b != 0) {
 }
 ```
 
-Ver {ref}`regla-0x300A`.
+Ver {ref}`regla-0x3000`.
 
 (comparativa-final-c-vs-java)=
 ## Comparativa Final: C vs Java

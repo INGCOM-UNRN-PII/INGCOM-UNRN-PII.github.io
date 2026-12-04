@@ -86,7 +86,7 @@ La caché no guarda bytes aislados; guarda **Líneas de Caché (Cache Lines)**, 
 En una arquitectura de 64 bits con una caché L1 de 32 KB, 8-way set associative, una dirección se descompone así:
 
 1.  **Offset (6 bits):** Como cada línea tiene 64 bytes ($2^6$), los bits 0 a 5 determinan el byte exacto dentro de la línea.
-2.  **Index (6 bits):** Calculamos el número de sets. $Sets = \frac{Capacidad}{Línea \times Vías} = \frac{32768}{64 \times 8} = 64$. Necesitamos $\log_2(64) = 6$ bits (bits 6 a 11) para identificar el set.
+2.  **Index (6 bits):** Calculamos el número de sets. $\text{Sets} = \frac{\text{Capacidad}}{\text{Línea} \times \text{Vías}} = \frac{32768}{64 \times 8} = 64$. Necesitamos $\log_2(64) = 6$ bits (bits 6 a 11) para identificar el set.
 3.  **Tag (52 bits):** Los bits restantes (12 a 63) sirven para identificar unívocamente si la línea cargada en el set corresponde a la dirección buscada.
 
 **Fórmula de Latencia Promedio (AMAT):**
@@ -540,8 +540,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 1: Análisis de Stall y CPI
-**Consigna:** Un procesador de 4GHz tiene un IPC ideal de 2. El 20% de las instrucciones son cargas a memoria. El 5% de esas cargas fallan en la L3 (RAM = 100ns). Calculá el IPC real.
+:::{exercise} Análisis de Stall y CPI
+:label: ex-p6-1
+
+Un procesador de 4GHz tiene un IPC ideal de 2. El 20% de las instrucciones son cargas a memoria. El 5% de esas cargas fallan en la L3 (RAM = 100ns). Calculá el IPC real.
+:::
 
 :::{solution} ex-p6-1
 :class: dropdown
@@ -565,8 +568,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 2: Traza del Protocolo MESI
-**Consigna:** En un sistema de dos núcleos (N1, N2), describí los estados de la línea de caché de la variable `X` (inicialmente en RAM) tras esta secuencia: 1. N1 lee X, 2. N2 lee X, 3. N1 escribe en X, 4. N2 lee X.
+:::{exercise} Traza del Protocolo MESI
+:label: ex-p6-2
+
+En un sistema de dos núcleos (N1, N2), describí los estados de la línea de caché de la variable `X` (inicialmente en RAM) tras esta secuencia: 1. N1 lee X, 2. N2 lee X, 3. N1 escribe en X, 4. N2 lee X.
+:::
 
 :::{solution} ex-p6-2
 :class: dropdown
@@ -596,8 +602,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 3: Cálculo de Overhead JOL
-**Consigna:** Calculá el desperdicio de memoria (overhead) de un arreglo `Integer[1000]` comparado con un `int[1000]` en una JVM de 64 bits con punteros comprimidos.
+:::{exercise} Cálculo de Overhead JOL
+:label: ex-p6-3
+
+Calculá el desperdicio de memoria (overhead) de un arreglo `Integer[1000]` comparado con un `int[1000]` en una JVM de 64 bits con punteros comprimidos.
+:::
 
 :::{solution} ex-p6-3
 :class: dropdown
@@ -619,8 +628,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 4: Mecánica del False Sharing
-**Consigna:** Tenés una clase `Counter { public volatile long a; public volatile long b; }`. Dos hilos incrementan `a` y `b` respectivamente. Si la línea de caché es de 64 bytes, ¿por qué hay degradación y cómo la cuantificarías?
+:::{exercise} Mecánica del False Sharing
+:label: ex-p6-4
+
+Tenés una clase `Counter { public volatile long a; public volatile long b; }`. Dos hilos incrementan `a` y `b` respectivamente. Si la línea de caché es de 64 bytes, ¿por qué hay degradación y cómo la cuantificarías?
+:::
 
 :::{solution} ex-p6-4
 :class: dropdown
@@ -633,8 +645,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 5: Cobertura del TLB
-**Consigna:** Un procesador tiene un TLB de L1 de 64 entradas para páginas de 4KB. ¿Cuánta memoria puede direccionar "rápidamente" antes de sufrir un TLB Miss? Comparalo con el impacto de usar Huge Pages de 2MB.
+:::{exercise} Cobertura del TLB
+:label: ex-p6-5
+
+Un procesador tiene un TLB de L1 de 64 entradas para páginas de 4KB. ¿Cuánta memoria puede direccionar "rápidamente" antes de sufrir un TLB Miss? Comparalo con el impacto de usar Huge Pages de 2MB.
+:::
 
 :::{solution} ex-p6-5
 :class: dropdown
@@ -647,8 +662,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 6: Cache-Oblivious Matrix Transpose
-**Consigna:** Explicá por qué el algoritmo de "Dividir y Conquistar" para transponer una matriz es óptimo para la caché sin conocer su tamaño.
+:::{exercise} Cache-Oblivious Matrix Transpose
+:label: ex-p6-6
+
+Explicá por qué el algoritmo de "Dividir y Conquistar" para transponer una matriz es óptimo para la caché sin conocer su tamaño.
+:::
 
 :::{solution} ex-p6-6
 :class: dropdown
@@ -660,8 +678,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 7: El Costo del Pointer Chasing
-**Consigna:** Si recorrer un arreglo de 1 millón de `long` toma 1ms, ¿cuánto esperarías que tome recorrer una `LinkedList<Long>` de 1 millón de elementos, asumiendo latencia de RAM de 100ns?
+:::{exercise} El Costo del Pointer Chasing
+:label: ex-p6-7
+
+Si recorrer un arreglo de 1 millón de `long` toma 1ms, ¿cuánto esperarías que tome recorrer una `LinkedList<Long>` de 1 millón de elementos, asumiendo latencia de RAM de 100ns?
+:::
 
 :::{solution} ex-p6-7
 :class: dropdown
@@ -673,8 +694,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 8: Asociatividad y Conflict Misses
-**Consigna:** Tenés una caché de 2 vías con 4 sets totales. Tu programa accede repetidamente a las direcciones 0, 4, 8, 12, 16. Si el mapeo es `Dirección % 4`, describí el comportamiento de la caché.
+:::{exercise} Asociatividad y Conflict Misses
+:label: ex-p6-8
+
+Tenés una caché de 2 vías con 4 sets totales. Tu programa accede repetidamente a las direcciones 0, 4, 8, 12, 16. Si el mapeo es `Dirección % 4`, describí el comportamiento de la caché.
+:::
 
 :::{solution} ex-p6-8
 :class: dropdown
@@ -686,8 +710,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 9: Write-Through vs Write-Back
-**Consigna:** ¿Por qué las arquitecturas modernas no usan Write-Through para la caché L1?
+:::{exercise} Write-Through vs Write-Back
+:label: ex-p6-9
+
+¿Por qué las arquitecturas modernas no usan Write-Through para la caché L1?
+:::
 
 :::{solution} ex-p6-9
 :class: dropdown
@@ -698,8 +725,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 10: Alineación y AVX-512
-**Consigna:** Las instrucciones AVX-512 procesan 64 bytes a la vez. ¿Qué pasa si el arreglo de datos empieza en la dirección de memoria 31?
+:::{exercise} Alineación y AVX-512
+:label: ex-p6-10
+
+Las instrucciones AVX-512 procesan 64 bytes a la vez. ¿Qué pasa si el arreglo de datos empieza en la dirección de memoria 31?
+:::
 
 :::{solution} ex-p6-10
 :class: dropdown
@@ -710,8 +740,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 11: Paginación y Localidad Temporal
-**Consigna:** ¿Cómo afecta un tamaño de página pequeño (ej. 1KB en lugar de 4KB) a la localidad de memoria de un programa que recorre un arreglo?
+:::{exercise} Paginación y Localidad Temporal
+:label: ex-p6-11
+
+¿Cómo afecta un tamaño de página pequeño (ej. 1KB en lugar de 4KB) a la localidad de memoria de un programa que recorre un arreglo?
+:::
 
 :::{solution} ex-p6-11
 :class: dropdown
@@ -722,8 +755,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 12: Estructuras Compactas en C vs Java
-**Consigna:** En C, `struct { char a; int b; char c; }` ocupa 12 bytes. ¿Por qué Java (HotSpot) suele ser más eficiente en el layout interno de campos?
+:::{exercise} Estructuras Compactas en C vs Java
+:label: ex-p6-12
+
+En C, `struct { char a; int b; char c; }` ocupa 12 bytes. ¿Por qué Java (HotSpot) suele ser más eficiente en el layout interno de campos?
+:::
 
 :::{solution} ex-p6-12
 :class: dropdown
@@ -734,8 +770,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 13: Búsqueda Binaria vs Lineal en Caché
-**Consigna:** ¿Por qué para un arreglo de 64 elementos `int`, una búsqueda lineal suele ser más rápida que una binaria?
+:::{exercise} Búsqueda Binaria vs Lineal en Caché
+:label: ex-p6-13
+
+¿Por qué para un arreglo de 64 elementos `int`, una búsqueda lineal suele ser más rápida que una binaria?
+:::
 
 :::{solution} ex-p6-13
 :class: dropdown
@@ -746,8 +785,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 14: Garbage Collection y Localidad Espacial
-**Consigna:** ¿Cómo influye un GC compactador (como G1) en la localidad de una aplicación?
+:::{exercise} Garbage Collection y Localidad Espacial
+:label: ex-p6-14
+
+¿Cómo influye un GC compactador (como G1) en la localidad de una aplicación?
+:::
 
 :::{solution} ex-p6-14
 :class: dropdown
@@ -756,8 +798,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 15: Hyper-threading y Caché L1
-**Consigna:** Si dos hilos corren en el mismo núcleo físico compartiendo la L1, ¿cómo afecta esto al rendimiento?
+:::{exercise} Hyper-threading y Caché L1
+:label: ex-p6-15
+
+Si dos hilos corren en el mismo núcleo físico compartiendo la L1, ¿cómo afecta esto al rendimiento?
+:::
 
 :::{solution} ex-p6-15
 :class: dropdown
@@ -766,8 +811,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 16: El Costo de `volatile` y Barreras
-**Consigna:** Explicá el impacto de una variable `volatile` en el *Store Buffer* de la CPU.
+:::{exercise} El Costo de `volatile` y Barreras
+:label: ex-p6-16
+
+Explicá el impacto de una variable `volatile` en el *Store Buffer* de la CPU.
+:::
 
 :::{solution} ex-p6-16
 :class: dropdown
@@ -778,8 +826,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 17: Prefetcher y Listas Circulares
-**Consigna:** ¿Por qué un prefetcher de hardware no puede ayudar en el recorrido de una lista circular donde los nodos se asignaron aleatoriamente?
+:::{exercise} Prefetcher y Listas Circulares
+:label: ex-p6-17
+
+¿Por qué un prefetcher de hardware no puede ayudar en el recorrido de una lista circular donde los nodos se asignaron aleatoriamente?
+:::
 
 :::{solution} ex-p6-17
 :class: dropdown
@@ -788,8 +839,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 18: Inline Caching y L1-Instrucciones
-**Consigna:** ¿Cómo mejora el *Inline Caching* la localidad de las instrucciones en la caché L1i?
+:::{exercise} Inline Caching y L1-Instrucciones
+:label: ex-p6-18
+
+¿Cómo mejora el *Inline Caching* la localidad de las instrucciones en la caché L1i?
+:::
 
 :::{solution} ex-p6-18
 :class: dropdown
@@ -798,8 +852,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 19: Mechanical Sympathy en RingBuffers
-**Consigna:** ¿Por qué el tamaño de un RingBuffer debe ser siempre una potencia de 2?
+:::{exercise} Mechanical Sympathy en RingBuffers
+:label: ex-p6-19
+
+¿Por qué el tamaño de un RingBuffer debe ser siempre una potencia de 2?
+:::
 
 :::{solution} ex-p6-19
 :class: dropdown
@@ -808,8 +865,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 20: El costo de los "Value Types" en Proyecto Valhalla
-**Consigna:** ¿Cómo cambiará la localidad de memoria con los Inline Types de Java?
+:::{exercise} El costo de los "Value Types" en Proyecto Valhalla
+:label: ex-p6-20
+
+¿Cómo cambiará la localidad de memoria con los Inline Types de Java?
+:::
 
 :::{solution} ex-p6-20
 :class: dropdown
@@ -818,8 +878,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 21: Análisis de latencia en RAM LPDDR5
-**Consigna:** ¿Cuál es la ventaja de la memoria LPDDR5 en dispositivos móviles en términos de localidad?
+:::{exercise} Análisis de latencia en RAM LPDDR5
+:label: ex-p6-21
+
+¿Cuál es la ventaja de la memoria LPDDR5 en dispositivos móviles en términos de localidad?
+:::
 
 :::{solution} ex-p6-21
 :class: dropdown
@@ -828,8 +891,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 22: Localidad en el algoritmo de búsqueda DFS
-**Consigna:** ¿Por qué una DFS (Depth-First Search) suele tener mejor localidad que una BFS (Breadth-First Search)?
+:::{exercise} Localidad en el algoritmo de búsqueda DFS
+:label: ex-p6-22
+
+¿Por qué una DFS (Depth-First Search) suele tener mejor localidad que una BFS (Breadth-First Search)?
+:::
 
 :::{solution} ex-p6-22
 :class: dropdown
@@ -838,8 +904,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 23: El impacto de los parches de Microcódigo
-**Consigna:** ¿Cómo puede un parche de microcódigo de CPU afectar el rendimiento de la caché?
+:::{exercise} El impacto de los parches de Microcódigo
+:label: ex-p6-23
+
+¿Cómo puede un parche de microcódigo de CPU afectar el rendimiento de la caché?
+:::
 
 :::{solution} ex-p6-23
 :class: dropdown
@@ -848,8 +917,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 24: Localidad en el diseño de un Garbage Collector ZGC
-**Consigna:** ZGC no tiene pausas "Stop-the-World" largas. ¿Cómo afecta esto a la localidad de los hilos de aplicación?
+:::{exercise} Localidad en el diseño de un Garbage Collector ZGC
+:label: ex-p6-24
+
+ZGC no tiene pausas "Stop-the-World" largas. ¿Cómo afecta esto a la localidad de los hilos de aplicación?
+:::
 
 :::{solution} ex-p6-24
 :class: dropdown
@@ -858,8 +930,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 25: El costo de la indirección en `std::vector<std::string>`
-**Consigna:** Compará la localidad de un `std::vector<char>` vs un `std::vector<std::string>` en C++.
+:::{exercise} El costo de la indirección en `std::vector<std::string>`
+:label: ex-p6-25
+
+Compará la localidad de un `std::vector<char>` vs un `std::vector<std::string>` en C++.
+:::
 
 :::{solution} ex-p6-25
 :class: dropdown
@@ -868,8 +943,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 26: Localidad en algoritmos de multiplicación de matrices ralas
-**Consigna:** ¿Por qué el formato CSR (Compressed Sparse Row) es preferible para la caché?
+:::{exercise} Localidad en algoritmos de multiplicación de matrices ralas
+:label: ex-p6-26
+
+¿Por qué el formato CSR (Compressed Sparse Row) es preferible para la caché?
+:::
 
 :::{solution} ex-p6-26
 :class: dropdown
@@ -878,8 +956,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 27: El impacto de Spectre v1
-**Consigna:** ¿Cómo explota Spectre v1 la jerarquía de caché?
+:::{exercise} El impacto de Spectre v1
+:label: ex-p6-27
+
+¿Cómo explota Spectre v1 la jerarquía de caché?
+:::
 
 :::{solution} ex-p6-27
 :class: dropdown
@@ -888,8 +969,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 28: Localidad en el diseño de un motor de búsqueda
-**Consigna:** ¿Cómo se optimizan las listas de invertidos (Inverted Index) para la caché?
+:::{exercise} Localidad en el diseño de un motor de búsqueda
+:label: ex-p6-28
+
+¿Cómo se optimizan las listas de invertidos (Inverted Index) para la caché?
+:::
 
 :::{solution} ex-p6-28
 :class: dropdown
@@ -898,8 +982,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 29: El costo de los "BigIntegers"
-**Consigna:** ¿Por qué operar con `BigInteger` en Java es mucho más lento que con `long`?
+:::{exercise} El costo de los "BigIntegers"
+:label: ex-p6-29
+
+¿Por qué operar con `BigInteger` en Java es mucho más lento que con `long`?
+:::
 
 :::{solution} ex-p6-29
 :class: dropdown
@@ -908,8 +995,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 30: Localidad en el diseño de un despachador de eventos (Event Loop)
-**Consigna:** ¿Por qué un Event Loop suele tener mejor performance de caché que un sistema multi-hilo con locks?
+:::{exercise} Localidad en el diseño de un despachador de eventos (Event Loop)
+:label: ex-p6-30
+
+¿Por qué un Event Loop suele tener mejor performance de caché que un sistema multi-hilo con locks?
+:::
 
 :::{solution} ex-p6-30
 :class: dropdown
@@ -918,8 +1008,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 31: Análisis de latencia en redes NUMA
-**Consigna:** ¿Qué es la "Afinidad de Memoria" y por qué es vital en servidores con 256 núcleos?
+:::{exercise} Análisis de latencia en redes NUMA
+:label: ex-p6-31
+
+¿Qué es la "Afinidad de Memoria" y por qué es vital en servidores con 256 núcleos?
+:::
 
 :::{solution} ex-p6-31
 :class: dropdown
@@ -928,8 +1021,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 32: Localidad en estructuras de datos funcionales
-**Consigna:** ¿Por qué las listas inmutables de Scala tienen peor localidad que los `ArrayBuffer`?
+:::{exercise} Localidad en estructuras de datos funcionales
+:label: ex-p6-32
+
+¿Por qué las listas inmutables de Scala tienen peor localidad que los `ArrayBuffer`?
+:::
 
 :::{solution} ex-p6-32
 :class: dropdown
@@ -938,8 +1034,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 33: El impacto de las Huge Pages en bases de datos
-**Consigna:** ¿Por qué MySQL rinde mejor con Huge Pages de 2MB habilitadas?
+:::{exercise} El impacto de las Huge Pages en bases de datos
+:label: ex-p6-33
+
+¿Por qué MySQL rinde mejor con Huge Pages de 2MB habilitadas?
+:::
 
 :::{solution} ex-p6-33
 :class: dropdown
@@ -948,8 +1047,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 34: Localidad en algoritmos de detección de colisiones 3D
-**Consigna:** ¿Cómo ayuda un Quadtree a la localidad en un juego 2D?
+:::{exercise} Localidad en algoritmos de detección de colisiones 3D
+:label: ex-p6-34
+
+¿Cómo ayuda un Quadtree a la localidad en un juego 2D?
+:::
 
 :::{solution} ex-p6-34
 :class: dropdown
@@ -958,8 +1060,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 35: El Futuro y CXL (Compute Express Link)
-**Consigna:** ¿Qué es CXL y cómo cambiará nuestra noción de "Localidad de Memoria" en la próxima década?
+:::{exercise} El Futuro y CXL (Compute Express Link)
+:label: ex-p6-35
+
+¿Qué es CXL y cómo cambiará nuestra noción de "Localidad de Memoria" en la próxima década?
+:::
 
 :::{solution} ex-p6-35
 :class: dropdown
@@ -968,8 +1073,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 36: Prefetching en Estructuras de Datos Ralas
-**Consigna:** Estás recorriendo una matriz rala en formato CSR. ¿Por qué el prefetcher de hardware falla al acceder al arreglo `values`?
+:::{exercise} Prefetching en Estructuras de Datos Ralas
+:label: ex-p6-36
+
+Estás recorriendo una matriz rala en formato CSR. ¿Por qué el prefetcher de hardware falla al acceder al arreglo `values`?
+:::
 
 :::{solution} ex-p6-36
 :class: dropdown
@@ -978,8 +1086,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 37: Loop Unrolling y Registro de Renombrado
-**Consigna:** ¿Cómo ayuda el *Loop Unrolling* a mitigar las dependencias de datos en la CPU?
+:::{exercise} Loop Unrolling y Registro de Renombrado
+:label: ex-p6-37
+
+¿Cómo ayuda el *Loop Unrolling* a mitigar las dependencias de datos en la CPU?
+:::
 
 :::{solution} ex-p6-37
 :class: dropdown
@@ -988,8 +1099,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 38: El costo de `System.arraycopy`
-**Consigna:** ¿Por qué `System.arraycopy` es más rápido que un bucle `for` manual en Java?
+:::{exercise} El costo de `System.arraycopy`
+:label: ex-p6-38
+
+¿Por qué `System.arraycopy` es más rápido que un bucle `for` manual en Java?
+:::
 
 :::{solution} ex-p6-38
 :class: dropdown
@@ -998,8 +1112,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 39: Cache Misses en Recursive Descent Parsers
-**Consigna:** ¿Por qué los parsers recursivos suelen tener mala localidad comparados con los basados en tablas?
+:::{exercise} Cache Misses en Recursive Descent Parsers
+:label: ex-p6-39
+
+¿Por qué los parsers recursivos suelen tener mala localidad comparados con los basados en tablas?
+:::
 
 :::{solution} ex-p6-39
 :class: dropdown
@@ -1008,8 +1125,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 40: Memoria Virtual y Fragmentación Externa
-**Consigna:** ¿Puede un programa tener 1GB de RAM libre y fallar al pedir un arreglo de 512MB?
+:::{exercise} Memoria Virtual y Fragmentación Externa
+:label: ex-p6-40
+
+¿Puede un programa tener 1GB de RAM libre y fallar al pedir un arreglo de 512MB?
+:::
 
 :::{solution} ex-p6-40
 :class: dropdown
@@ -1018,8 +1138,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 41: El impacto de los Generics en Java (Type Erasure)
-**Consigna:** ¿Cómo afecta el *Type Erasure* a la localidad de memoria?
+:::{exercise} El impacto de los Generics en Java (Type Erasure)
+:label: ex-p6-41
+
+¿Cómo afecta el *Type Erasure* a la localidad de memoria?
+:::
 
 :::{solution} ex-p6-41
 :class: dropdown
@@ -1028,8 +1151,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 42: Cache partitioning en Procesadores Multinúcleo
-**Consigna:** Algunos procesadores permiten "particionar" la caché L3. ¿Para qué sirve?
+:::{exercise} Cache partitioning en Procesadores Multinúcleo
+:label: ex-p6-42
+
+Algunos procesadores permiten "particionar" la caché L3. ¿Para qué sirve?
+:::
 
 :::{solution} ex-p6-42
 :class: dropdown
@@ -1038,8 +1164,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 43: Write-Combining Buffers
-**Consigna:** Estás escribiendo en el Framebuffer de una placa de video. ¿Por qué es vital que la memoria esté marcada como "Write-Combining"?
+:::{exercise} Write-Combining Buffers
+:label: ex-p6-43
+
+Estás escribiendo en el Framebuffer de una placa de video. ¿Por qué es vital que la memoria esté marcada como "Write-Combining"?
+:::
 
 :::{solution} ex-p6-43
 :class: dropdown
@@ -1048,8 +1177,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 44: Localidad en Algoritmos de Ordenamiento
-**Consigna:** ¿Por qué *Quicksort* suele ser más rápido que *Heapsort*?
+:::{exercise} Localidad en Algoritmos de Ordenamiento
+:label: ex-p6-44
+
+¿Por qué *Quicksort* suele ser más rápido que *Heapsort*?
+:::
 
 :::{solution} ex-p6-44
 :class: dropdown
@@ -1058,8 +1190,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 45: El costo de la Reflexión en Java
-**Consigna:** ¿Cómo afecta el uso masivo de `Method.invoke()` a la caché de instrucciones?
+:::{exercise} El costo de la Reflexión en Java
+:label: ex-p6-45
+
+¿Cómo afecta el uso masivo de `Method.invoke()` a la caché de instrucciones?
+:::
 
 :::{solution} ex-p6-45
 :class: dropdown
@@ -1068,8 +1203,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 46: Estructuras de Datos Compactas vs Legibilidad
-**Consigna:** Tenés un arreglo de 10 millones de objetos que representan un color RGB (3 bytes). Compará usar `class Color { byte r, g, b; }` vs `int[] colors`.
+:::{exercise} Estructuras de Datos Compactas vs Legibilidad
+:label: ex-p6-46
+
+Tenés un arreglo de 10 millones de objetos que representan un color RGB (3 bytes). Compará usar `class Color { byte r, g, b; }` vs `int[] colors`.
+:::
 
 :::{solution} ex-p6-46
 :class: dropdown
@@ -1078,8 +1216,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 47: El impacto del Garbage Collector en el Throughput de Memoria
-**Consigna:** ¿Por qué un recolector de basura tipo "Stop-the-World" puede mejorar la localidad temporal?
+:::{exercise} El impacto del Garbage Collector en el Throughput de Memoria
+:label: ex-p6-47
+
+¿Por qué un recolector de basura tipo "Stop-the-World" puede mejorar la localidad temporal?
+:::
 
 :::{solution} ex-p6-47
 :class: dropdown
@@ -1088,8 +1229,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 48: Localidad en Algoritmos de Búsqueda de Caminos (A*)
-**Consigna:** ¿Cómo optimizarías la `Open List` de un algoritmo A* para aprovechar la caché?
+:::{exercise} Localidad en Algoritmos de Búsqueda de Caminos (A*)
+:label: ex-p6-48
+
+¿Cómo optimizarías la `Open List` de un algoritmo A* para aprovechar la caché?
+:::
 
 :::{solution} ex-p6-48
 :class: dropdown
@@ -1098,8 +1242,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 49: El costo de los "Boxing" en Streams de Java
-**Consigna:** Compará `mapToInt` vs `reduce(0, Integer::sum)`.
+:::{exercise} El costo de los "Boxing" en Streams de Java
+:label: ex-p6-49
+
+Compará `mapToInt` vs `reduce(0, Integer::sum)`.
+:::
 
 :::{solution} ex-p6-49
 :class: dropdown
@@ -1108,8 +1255,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 50: Memoria No-Volátil (NVRAM) y Localidad
-**Consigna:** ¿Qué precauciones de localidad espacial debés tener al usar memoria persistente?
+:::{exercise} Memoria No-Volátil (NVRAM) y Localidad
+:label: ex-p6-50
+
+¿Qué precauciones de localidad espacial debés tener al usar memoria persistente?
+:::
 
 :::{solution} ex-p6-50
 :class: dropdown
@@ -1118,8 +1268,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 51: Análisis de Stalls por Dependencia de Carga
-**Consigna:** ¿Qué pasa si una instrucción usa el resultado de un `load` inmediatamente?
+:::{exercise} Análisis de Stalls por Dependencia de Carga
+:label: ex-p6-51
+
+¿Qué pasa si una instrucción usa el resultado de un `load` inmediatamente?
+:::
 
 :::{solution} ex-p6-51
 :class: dropdown
@@ -1128,8 +1281,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 52: Localidad en Redes de Neuronas (Deep Learning)
-**Consigna:** ¿Por qué las GPUs son tan eficientes procesando tensores?
+:::{exercise} Localidad en Redes de Neuronas (Deep Learning)
+:label: ex-p6-52
+
+¿Por qué las GPUs son tan eficientes procesando tensores?
+:::
 
 :::{solution} ex-p6-52
 :class: dropdown
@@ -1138,8 +1294,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 53: El costo de los logs en sistemas de alta performance
-**Consigna:** ¿Cómo afecta el logging masivo a la localidad de la caché de datos?
+:::{exercise} El costo de los logs en sistemas de alta performance
+:label: ex-p6-53
+
+¿Cómo afecta el logging masivo a la localidad de la caché de datos?
+:::
 
 :::{solution} ex-p6-53
 :class: dropdown
@@ -1148,8 +1307,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 54: Memory Padding en Estructuras de C
-**Consigna:** ¿Por qué `struct { char a; long b; }` ocupa 16 bytes?
+:::{exercise} Memory Padding en Estructuras de C
+:label: ex-p6-54
+
+¿Por qué `struct { char a; long b; }` ocupa 16 bytes?
+:::
 
 :::{solution} ex-p6-54
 :class: dropdown
@@ -1158,8 +1320,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 55: Localidad de Referencia en Intérpretes de Lenguajes
-**Consigna:** ¿Por qué un intérprete es más lento que el JIT en términos de localidad?
+:::{exercise} Localidad de Referencia en Intérpretes de Lenguajes
+:label: ex-p6-55
+
+¿Por qué un intérprete es más lento que el JIT en términos de localidad?
+:::
 
 :::{solution} ex-p6-55
 :class: dropdown
@@ -1168,8 +1333,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 56: Cálculo de Ancho de Banda en DDR5
-**Consigna:** Una memoria DDR5-6400 opera en Dual Channel. Si un algoritmo lee 10GB de datos, ¿cuál es el tiempo teórico mínimo?
+:::{exercise} Cálculo de Ancho de Banda en DDR5
+:label: ex-p6-56
+
+Una memoria DDR5-6400 opera en Dual Channel. Si un algoritmo lee 10GB de datos, ¿cuál es el tiempo teórico mínimo?
+:::
 
 :::{solution} ex-p6-56
 :class: dropdown
@@ -1178,8 +1346,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 57: Latencia en Redes NUMA Multi-hop
-**Consigna:** ¿Qué pasa si un hilo en el Nodo 0 accede a memoria del Nodo 3?
+:::{exercise} Latencia en Redes NUMA Multi-hop
+:label: ex-p6-57
+
+¿Qué pasa si un hilo en el Nodo 0 accede a memoria del Nodo 3?
+:::
 
 :::{solution} ex-p6-57
 :class: dropdown
@@ -1188,8 +1359,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 58: Impacto de Spectre y Meltdown en la Caché
-**Consigna:** ¿Cómo afectaron los parches (KPTI) al rendimiento?
+:::{exercise} Impacto de Spectre y Meltdown en la Caché
+:label: ex-p6-58
+
+¿Cómo afectaron los parches (KPTI) al rendimiento?
+:::
 
 :::{solution} ex-p6-58
 :class: dropdown
@@ -1198,8 +1372,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 59: Memory Tagging (MTE) y Localidad
-**Consigna:** ¿Cómo afecta Memory Tagging al tamaño de la línea de caché?
+:::{exercise} Memory Tagging (MTE) y Localidad
+:label: ex-p6-59
+
+¿Cómo afecta Memory Tagging al tamaño de la línea de caché?
+:::
 
 :::{solution} ex-p6-59
 :class: dropdown
@@ -1208,8 +1385,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 60: Localidad en el Garbage Collector ZGC
-**Consigna:** ¿Por qué los "Colored Pointers" son mejores para la localidad?
+:::{exercise} Localidad en el Garbage Collector ZGC
+:label: ex-p6-60
+
+¿Por qué los "Colored Pointers" son mejores para la localidad?
+:::
 
 :::{solution} ex-p6-60
 :class: dropdown
@@ -1218,8 +1398,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 61: Análisis de Conflict Misses en Matrices de Potencia de 2
-**Consigna:** ¿Por qué una matriz de $1024 \times 1024$ suele dar más fallos de caché que una de $1024 \times 1025$?
+:::{exercise} Análisis de Conflict Misses en Matrices de Potencia de 2
+:label: ex-p6-61
+
+¿Por qué una matriz de $1024 \times 1024$ suele dar más fallos de caché que una de $1024 \times 1025$?
+:::
 
 :::{solution} ex-p6-61
 :class: dropdown
@@ -1228,8 +1411,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 62: False Sharing en el mundo real: `LongAdder`
-**Consigna:** ¿Cómo soluciona `LongAdder` el problema de la localidad?
+:::{exercise} False Sharing en el mundo real: `LongAdder`
+:label: ex-p6-62
+
+¿Cómo soluciona `LongAdder` el problema de la localidad?
+:::
 
 :::{solution} ex-p6-62
 :class: dropdown
@@ -1238,8 +1424,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 63: Prefetching y el "LinkedList" de la muerte
-**Consigna:** ¿Puede el prefetching por software ayudar en una lista enlazada?
+:::{exercise} Prefetching y el "LinkedList" de la muerte
+:label: ex-p6-63
+
+¿Puede el prefetching por software ayudar en una lista enlazada?
+:::
 
 :::{solution} ex-p6-63
 :class: dropdown
@@ -1248,8 +1437,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 64: Localidad en Serialización Avro vs JSON
-**Consigna:** ¿Por qué los motores de Big Data prefieren formatos binarios?
+:::{exercise} Localidad en Serialización Avro vs JSON
+:label: ex-p6-64
+
+¿Por qué los motores de Big Data prefieren formatos binarios?
+:::
 
 :::{solution} ex-p6-64
 :class: dropdown
@@ -1258,8 +1450,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 65: El costo de los saltos indirectos en C++ (vtable)
-**Consigna:** ¿Qué impacto tiene un arreglo de punteros a interfaces en la i-cache?
+:::{exercise} El costo de los saltos indirectos en C++ (vtable)
+:label: ex-p6-65
+
+¿Qué impacto tiene un arreglo de punteros a interfaces en la i-cache?
+:::
 
 :::{solution} ex-p6-65
 :class: dropdown
@@ -1268,8 +1463,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 66: Análisis de latencia en RAM DDR5 vs DDR4
-**Consigna:** ¿Por qué DDR5 mejora la localidad a pesar de tener mayor latencia nominal?
+:::{exercise} Análisis de latencia en RAM DDR5 vs DDR4
+:label: ex-p6-66
+
+¿Por qué DDR5 mejora la localidad a pesar de tener mayor latencia nominal?
+:::
 
 :::{solution} ex-p6-66
 :class: dropdown
@@ -1278,8 +1476,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 67: Localidad en el algoritmo de PageRank
-**Consigna:** ¿Cómo afecta el orden de los nodos a la convergencia?
+:::{exercise} Localidad en el algoritmo de PageRank
+:label: ex-p6-67
+
+¿Cómo afecta el orden de los nodos a la convergencia?
+:::
 
 :::{solution} ex-p6-67
 :class: dropdown
@@ -1288,8 +1489,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 68: El impacto de `Final` en Java
-**Consigna:** ¿Ayuda marcar campos como `final` a la localidad?
+:::{exercise} El impacto de `Final` en Java
+:label: ex-p6-68
+
+¿Ayuda marcar campos como `final` a la localidad?
+:::
 
 :::{solution} ex-p6-68
 :class: dropdown
@@ -1298,8 +1502,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 69: Software Prefetching en B-Trees
-**Consigna:** ¿Cómo optimizarías la búsqueda en un nodo de un B-Tree?
+:::{exercise} Software Prefetching en B-Trees
+:label: ex-p6-69
+
+¿Cómo optimizarías la búsqueda en un nodo de un B-Tree?
+:::
 
 :::{solution} ex-p6-69
 :class: dropdown
@@ -1308,8 +1515,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 70: Localidad en Sistemas de Archivos
-**Consigna:** ¿Cómo afecta la localidad de los inodos al rendimiento de un escaneo de archivos?
+:::{exercise} Localidad en Sistemas de Archivos
+:label: ex-p6-70
+
+¿Cómo afecta la localidad de los inodos al rendimiento de un escaneo de archivos?
+:::
 
 :::{solution} ex-p6-70
 :class: dropdown
@@ -1318,8 +1528,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 71: El costo de la indirección en `std::function`
-**Consigna:** Compará un puntero a función simple vs `std::function`.
+:::{exercise} El costo de la indirección en `std::function`
+:label: ex-p6-71
+
+Compará un puntero a función simple vs `std::function`.
+:::
 
 :::{solution} ex-p6-71
 :class: dropdown
@@ -1328,8 +1541,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 72: Localidad en algoritmos de Hash Join
-**Consigna:** ¿Por qué el Grace Hash Join es mejor que un Join anidado?
+:::{exercise} Localidad en algoritmos de Hash Join
+:label: ex-p6-72
+
+¿Por qué el Grace Hash Join es mejor que un Join anidado?
+:::
 
 :::{solution} ex-p6-72
 :class: dropdown
@@ -1338,8 +1554,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 73: El impacto de las Huge Pages en la latencia de Red
-**Consigna:** ¿Por qué las tarjetas de red de 100Gbps requieren Huge Pages?
+:::{exercise} El impacto de las Huge Pages en la latencia de Red
+:label: ex-p6-73
+
+¿Por qué las tarjetas de red de 100Gbps requieren Huge Pages?
+:::
 
 :::{solution} ex-p6-73
 :class: dropdown
@@ -1348,8 +1567,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 74: Localidad en el recolector de basura G1 (Regiones)
-**Consigna:** ¿Cómo ayuda el diseño por regiones de G1?
+:::{exercise} Localidad en el recolector de basura G1 (Regiones)
+:label: ex-p6-74
+
+¿Cómo ayuda el diseño por regiones de G1?
+:::
 
 :::{solution} ex-p6-74
 :class: dropdown
@@ -1358,8 +1580,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 75: El costo de los Strings en Java (UTF-16)
-**Consigna:** ¿Cómo afecta UTF-16 a la localidad frente a UTF-8?
+:::{exercise} El costo de los Strings en Java (UTF-16)
+:label: ex-p6-75
+
+¿Cómo afecta UTF-16 a la localidad frente a UTF-8?
+:::
 
 :::{solution} ex-p6-75
 :class: dropdown
@@ -1368,8 +1593,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 76: Análisis de latencia en registros vectoriales (ZMM)
-**Consigna:** ¿Por qué mover datos entre RAX y ZMM tiene latencia?
+:::{exercise} Análisis de latencia en registros vectoriales (ZMM)
+:label: ex-p6-76
+
+¿Por qué mover datos entre RAX y ZMM tiene latencia?
+:::
 
 :::{solution} ex-p6-76
 :class: dropdown
@@ -1378,8 +1606,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 77: Localidad en el diseño de un Scheduler
-**Consigna:** ¿Por qué preferir el mismo núcleo para una tarea?
+:::{exercise} Localidad en el diseño de un Scheduler
+:label: ex-p6-77
+
+¿Por qué preferir el mismo núcleo para una tarea?
+:::
 
 :::{solution} ex-p6-77
 :class: dropdown
@@ -1388,8 +1619,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 78: El costo de `thread_local`
-**Consigna:** ¿Cómo se implementa a nivel de hardware?
+:::{exercise} El costo de `thread_local`
+:label: ex-p6-78
+
+¿Cómo se implementa a nivel de hardware?
+:::
 
 :::{solution} ex-p6-78
 :class: dropdown
@@ -1398,8 +1632,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 79: Localidad en Compresión LZ4
-**Consigna:** ¿Por qué LZ4 es tan rápido?
+:::{exercise} Localidad en Compresión LZ4
+:label: ex-p6-79
+
+¿Por qué LZ4 es tan rápido?
+:::
 
 :::{solution} ex-p6-79
 :class: dropdown
@@ -1408,8 +1645,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 80: El impacto de Spectre v2 en los saltos indirectos
-**Consigna:** ¿Qué es un "Retpoline"?
+:::{exercise} El impacto de Spectre v2 en los saltos indirectos
+:label: ex-p6-80
+
+¿Qué es un "Retpoline"?
+:::
 
 :::{solution} ex-p6-80
 :class: dropdown
@@ -1418,8 +1658,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 81: Localidad en estructuras de datos persistentes
-**Consigna:** En Clojure, ¿cómo afecta la inmutabilidad a la caché?
+:::{exercise} Localidad en estructuras de datos persistentes
+:label: ex-p6-81
+
+En Clojure, ¿cómo afecta la inmutabilidad a la caché?
+:::
 
 :::{solution} ex-p6-81
 :class: dropdown
@@ -1428,8 +1671,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 82: Análisis de throughput en buffers circulares
-**Consigna:** ¿Por qué el buffer circular es el rey del logging?
+:::{exercise} Análisis de throughput en buffers circulares
+:label: ex-p6-82
+
+¿Por qué el buffer circular es el rey del logging?
+:::
 
 :::{solution} ex-p6-82
 :class: dropdown
@@ -1438,8 +1684,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 83: El impacto de la latencia de red en sistemas distribuidos
-**Consigna:** ¿Cuánta CPU se pierde esperando a la red?
+:::{exercise} El impacto de la latencia de red en sistemas distribuidos
+:label: ex-p6-83
+
+¿Cuánta CPU se pierde esperando a la red?
+:::
 
 :::{solution} ex-p6-83
 :class: dropdown
@@ -1448,8 +1697,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 84: Localidad en el algoritmo A* en juegos
-**Consigna:** ¿Cómo afecta el tamaño del grid?
+:::{exercise} Localidad en el algoritmo A* en juegos
+:label: ex-p6-84
+
+¿Cómo afecta el tamaño del grid?
+:::
 
 :::{solution} ex-p6-84
 :class: dropdown
@@ -1458,8 +1710,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 85: El costo de la sincronización en ARM
-**Consigna:** ¿Por qué LDREX/STREX es más amigable con la caché?
+:::{exercise} El costo de la sincronización en ARM
+:label: ex-p6-85
+
+¿Por qué LDREX/STREX es más amigable con la caché?
+:::
 
 :::{solution} ex-p6-85
 :class: dropdown
@@ -1468,8 +1723,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 86: Localidad en el diseño de una JVM (Metaspace)
-**Consigna:** ¿Cómo se acceden a los métodos?
+:::{exercise} Localidad en el diseño de una JVM (Metaspace)
+:label: ex-p6-86
+
+¿Cómo se acceden a los métodos?
+:::
 
 :::{solution} ex-p6-86
 :class: dropdown
@@ -1478,8 +1736,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 87: El impacto de la virtualización en la caché
-**Consigna:** ¿Qué es el Cache Coloring en VMs?
+:::{exercise} El impacto de la virtualización en la caché
+:label: ex-p6-87
+
+¿Qué es el Cache Coloring en VMs?
+:::
 
 :::{solution} ex-p6-87
 :class: dropdown
@@ -1488,8 +1749,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 88: Localidad en algoritmos de detección de fraude
-**Consigna:** ¿Por qué sufren tanto con la memoria?
+:::{exercise} Localidad en algoritmos de detección de fraude
+:label: ex-p6-88
+
+¿Por qué sufren tanto con la memoria?
+:::
 
 :::{solution} ex-p6-88
 :class: dropdown
@@ -1498,8 +1762,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 89: El costo de los "Pointers" en Go
-**Consigna:** ¿Cómo ayuda el diseño de punteros de Go al GC?
+:::{exercise} El costo de los "Pointers" en Go
+:label: ex-p6-89
+
+¿Cómo ayuda el diseño de punteros de Go al GC?
+:::
 
 :::{solution} ex-p6-89
 :class: dropdown
@@ -1508,8 +1775,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 90: Localidad en sistemas de archivos Log-Structured (LFS)
-**Consigna:** ¿Por qué LFS es asimétrico en performance?
+:::{exercise} Localidad en sistemas de archivos Log-Structured (LFS)
+:label: ex-p6-90
+
+¿Por qué LFS es asimétrico en performance?
+:::
 
 :::{solution} ex-p6-90
 :class: dropdown
@@ -1518,8 +1788,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 91: El impacto del Inlining en el JIT
-**Consigna:** ¿Cómo ayuda el Inlining a los registros?
+:::{exercise} El impacto del Inlining en el JIT
+:label: ex-p6-91
+
+¿Cómo ayuda el Inlining a los registros?
+:::
 
 :::{solution} ex-p6-91
 :class: dropdown
@@ -1528,8 +1801,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 92: Localidad en GCs de tiempo real
-**Consigna:** ¿Por qué evitan mover objetos?
+:::{exercise} Localidad en GCs de tiempo real
+:label: ex-p6-92
+
+¿Por qué evitan mover objetos?
+:::
 
 :::{solution} ex-p6-92
 :class: dropdown
@@ -1538,8 +1814,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 93: El costo de la indirección de red (Service Mesh)
-**Consigna:** ¿Cómo afecta un Sidecar a la latencia?
+:::{exercise} El costo de la indirección de red (Service Mesh)
+:label: ex-p6-93
+
+¿Cómo afecta un Sidecar a la latencia?
+:::
 
 :::{solution} ex-p6-93
 :class: dropdown
@@ -1548,8 +1827,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 94: Localidad en algoritmos de Deep Learning
-**Consigna:** ¿Qué es im2col?
+:::{exercise} Localidad en algoritmos de Deep Learning
+:label: ex-p6-94
+
+¿Qué es im2col?
+:::
 
 :::{solution} ex-p6-94
 :class: dropdown
@@ -1558,8 +1840,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 95: El impacto de los parches de Microcódigo
-**Consigna:** ¿Cómo ralentizan la caché?
+:::{exercise} El impacto de los parches de Microcódigo
+:label: ex-p6-95
+
+¿Cómo ralentizan la caché?
+:::
 
 :::{solution} ex-p6-95
 :class: dropdown
@@ -1568,8 +1853,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 96: Localidad en motores de búsqueda
-**Consigna:** ¿Cómo se guardan las Posting Lists?
+:::{exercise} Localidad en motores de búsqueda
+:label: ex-p6-96
+
+¿Cómo se guardan las Posting Lists?
+:::
 
 :::{solution} ex-p6-96
 :class: dropdown
@@ -1578,8 +1866,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 97: El costo de los BigIntegers en criptografía
-**Consigna:** ¿Por qué usar arreglos de long?
+:::{exercise} El costo de los BigIntegers en criptografía
+:label: ex-p6-97
+
+¿Por qué usar arreglos de long?
+:::
 
 :::{solution} ex-p6-97
 :class: dropdown
@@ -1588,8 +1879,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 98: Localidad en el Event Loop de Node.js
-**Consigna:** ¿Por qué es rápido siendo single-threaded?
+:::{exercise} Localidad en el Event Loop de Node.js
+:label: ex-p6-98
+
+¿Por qué es rápido siendo single-threaded?
+:::
 
 :::{solution} ex-p6-98
 :class: dropdown
@@ -1598,8 +1892,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 99: El impacto de los Generics en Rust
-**Consigna:** ¿Por qué Rust es más rápido que Java en genéricos?
+:::{exercise} El impacto de los Generics en Rust
+:label: ex-p6-99
+
+¿Por qué Rust es más rápido que Java en genéricos?
+:::
 
 :::{solution} ex-p6-99
 :class: dropdown
@@ -1608,8 +1905,11 @@ Resoluciones exhaustivas que analizan el flujo de datos, la microarquitectura y 
 
 ---
 
-### Ejercicio 100: Computación en Memoria (COMA)
-**Consigna:** ¿Qué es Cache-Only Memory Architecture?
+:::{exercise} Computación en Memoria (COMA)
+:label: ex-p6-100
+
+¿Qué es Cache-Only Memory Architecture?
+:::
 
 :::{solution} ex-p6-100
 :class: dropdown
