@@ -9,14 +9,18 @@ Un **diagrama de clases** es una representación visual de las clases, atributos
 
 Esta guía está diseñada para que puedas empezar a graficar de inmediato.
 
+:::{seealso} Guía exhaustiva de UML y PlantUML
+Para un recorrido completo por los 14 tipos de diagramas de UML 2.5 y las notaciones no UML soportadas por PlantUML (con ejemplos renderizados), consultá la sección {ref}`uml-indice`.
+:::
+
 ---
 
 ## Parte 1: Lo Mínimo para Empezar
 
-Para empezar a crear diagramas sin instalar nada, podés usar el editor online oficial:
+Para empezar a crear, editar y previsualizar diagramas sin instalar nada (ni depender de servidores externos), usá el editor web de la cátedra:
 
-:::{seealso} Editor Online
-[PlantUML Web Server](https://www.plantuml.com/plantuml/uml/) - Escribí el código a la izquierda y exportá la imagen generada.
+:::{seealso} Editor y vista previa en el navegador
+[dibu-web](https://ingcom-unrn.github.io/dibu-web/) ([documentación en GitHub](https://github.com/INGCOM-UNRN/dibu-web/blob/main/README.md)) — Ejecuta PlantUML directamente en tu navegador, muestra errores en su línea y permite exportar cada diagrama a SVG o PNG.
 :::
 
 Todo diagrama de PlantUML comienza con `@startuml` y termina con `@enduml`.
@@ -177,7 +181,7 @@ Si trabajás en repositorios privados (el proxy público no podrá acceder a tu 
 
 ```{exercise}
 :label: ej-plantuml-1
-Creá un diagrama de clases usando el editor online oficial para un sistema de e-commerce que incluya: `Producto`, `Carrito`, `Usuario`, `Pedido` y `MetodoPago` (como interfaz). Incluí cardinalidades apropiadas.
+Creá un diagrama de clases usando [dibu-web](https://ingcom-unrn.github.io/dibu-web/) para un sistema de e-commerce que incluya: `Producto`, `Carrito`, `Usuario`, `Pedido` y `MetodoPago` (como interfaz). Incluí cardinalidades apropiadas.
 ```
 
 ```{exercise}

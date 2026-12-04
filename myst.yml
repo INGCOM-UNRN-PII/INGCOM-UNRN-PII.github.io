@@ -197,6 +197,35 @@ project:
     - file: referencia/02_java_full.md
     - file: referencia/03_conceptos_poo.md
     - file: referencia/glosario.md
+  - title: UML y PlantUML
+    children:
+    - file: uml/indice.md
+    - file: uml/01_introduccion_uml_plantuml.md
+    - title: Estructurales
+      children:
+      - file: uml/estructurales/indice.md
+      - file: uml/estructurales/clases.md
+      - file: uml/estructurales/objetos.md
+      - file: uml/estructurales/componentes.md
+      - file: uml/estructurales/despliegue.md
+      - file: uml/estructurales/paquetes.md
+      - file: uml/estructurales/estructura_compuesta.md
+      - file: uml/estructurales/perfiles.md
+    - title: Comportamiento
+      children:
+      - file: uml/comportamiento/indice.md
+      - file: uml/comportamiento/casos_de_uso.md
+      - file: uml/comportamiento/secuencia.md
+      - file: uml/comportamiento/actividad.md
+      - file: uml/comportamiento/estados.md
+      - file: uml/comportamiento/tiempos.md
+      - file: uml/comportamiento/comunicacion_e_interaccion.md
+    - title: Diagramas no UML
+      children:
+      - file: uml/no_uml/indice.md
+      - file: uml/no_uml/datos_y_modelos.md
+      - file: uml/no_uml/planificacion_y_jerarquias.md
+      - file: uml/no_uml/arquitectura_redes_ui.md
   - file: guias/indice.md
     title: Guías
     children:
