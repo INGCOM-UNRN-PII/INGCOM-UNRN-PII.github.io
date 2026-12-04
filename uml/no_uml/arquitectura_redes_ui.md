@@ -71,6 +71,8 @@ Los elementos principales de la sintaxis son:
 @endsalt
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=NY4xCsMwEAR7vWJRmUIPcGVw5TYQCBgFDukIAnOCO7mK8yiTJ_hjQZBsO8OwozXSZrQ293r4WUoqFZlhbOX8iHfAzTbSUgcA2OFJaNxEJXDeAmk3pipNyfg8aOjK5bfOlnvElVPVTPqvYkfoaCJJvJLGHl6AWZ7KRgpE93YjS-7Hvg)
+
 En la {numref}`fig-uml-no-uml-salt`, las dos columnas alinean automáticamente las etiquetas a la izquierda y los campos a la derecha, mientras los botones quedan en la fila inferior. Con cinco líneas de texto se comunica la estructura completa del formulario.
 
 ## Diagramas de red con NWDiag
@@ -129,6 +131,8 @@ nwdiag {
 @endnwdiag
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=cyguSSwqyStPyUxM54JQCtVcCgp5qSXl-UXZCim5VWC-gkJiSkpRanGxgq2CkqGlkZ6hmYWeoYGegb6RiRJYvjw1ycBQIRq7MkMDpVhruDIjnMoMIcpqkVyQmVeSWpSXiMUVBnpgiM8FECV4bYcqMYQpSQEZgk2JqQHMcbVcDql5KZDQAgA)
+
 La {numref}`fig-uml-no-uml-nwdiag` muestra dos buses horizontales. Los servidores `web01` y `web02` aparecen vinculados a ambos segmentos con sus respectivas direcciones IP, mientras que `db01` solo pertenece a la red `interna`, dejando claro que no está expuesta en la DMZ.
 
 ## Arquitectura empresarial con ArchiMate
@@ -172,6 +176,8 @@ proc --> app : usa
 app --> db : persiste en
 @enduml
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=Vc5BagMxDAXQvU8hpmtfIBiTZtNNFy3pBTS2SAy2ZSRNIUfKOXKxMENok52--Dxpr4ZiS6sOJZ1LQyN4OyxaOqnC9EFqhTsKDLld1bCxToAKQzhBCPOj6ddMqjE-O-9j1JJwFWA6kvyWVBgOZa6FjRJuEo4BIeB_1Sdugzt1e9V-KJ07Vz5dHlhmgS9WOwkdvz83LM8Qgv0VfedMMTq3vet93K7tYFF067Ru8gw7GCRa1Aiouz31vLR6Bw)
 
 En la {numref}`fig-uml-no-uml-archimate`, los tres colores separan visualmente las capas de negocio, aplicación y tecnología. Esta vista sirve para explicar cómo se vincula un proceso organizacional con el software y el servidor que lo sostienen.
 
@@ -224,6 +230,8 @@ Rel(bib, correo, "Envía notificaciones", "SMTP")
 @enduml
 :::
 
+*Este diagrama usa `!include <...>` (biblioteca estándar C4), disponible en PlantUML local.*
+
 La {numref}`fig-uml-no-uml-c4` diferencia con colores el actor (`Estudiante`), el sistema propio (`Sistema de Biblioteca`) y el sistema externo (`Servicio de Correo`), indicando además los protocolos (`HTTPS`, `SMTP`). Es un punto de entrada claro antes de bajar a contenedores o diagramas de clases.
 
 ## Grafos con Graphviz DOT
@@ -272,6 +280,8 @@ digraph Dependencias {
 @enddot
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=ZYpBCsJADADv-4o8QF9QKj149ORVRNIm2GBJliQWRfy77EEQvA0zM0SiJ1kWkqtjnWHPlZVYJ8GAVwFw1BuJ94djVwDUiOEUM1buR3tsIPK5cO92V2I6twVrhe0Ogn2VSaypLzfvXC0kzf_TiosQknkLP19rIwZfCNOiK-8ysBJZfgA)
+
 La {numref}`fig-uml-no-uml-dot` muestra un grafo limpio dispuesto de izquierda a derecha. Usar DOT directamente da control preciso sobre formas, orientaciones y pesos de aristas cuando el problema es puramente de teoría de grafos o dependencias.
 
 ## Diagramas ASCII con Ditaa
@@ -312,6 +322,8 @@ Los elementos de la sintaxis son:
 @endditaa
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=lc9NCoAgEAXgvad4e9EjRD8nGVTIqAwVIZjDhxEStOot3uJjFvP6lClm6zORkKpFouYFX5KCMUQz-xIAhlIdGFPYDr-SDbHReGZngnUsGNALFUK9x9MVDN6kzUopgX__07vd3ksu)
+
 Un detalle importante: en la {numref}`fig-uml-no-uml-ditaa` las tres cajas y las flechas se generaron a partir de caracteres simples, sin necesidad de declarar nodos ni enlaces por nombre.
 
 ## Árboles de archivos
@@ -350,6 +362,8 @@ Los elementos de la sintaxis son:
 /proyecto/src/test/java/ar/unrn/LibroTest.java
 @endfiles
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=hc4xCoAwDEDR3cOYK_QAunmBtI0SqakkUfD2oi4OguvnDT-Yo_rIhayBVetBySvEjUtuJ8Vc6JVNEyzIAjPuCKiwiQr0yNJe5Vd2HLV-USfzDzqQ-cMDSb4nTw)
 
 La {numref}`fig-uml-no-uml-files` agrupa `src/main` y `src/test` bajo la raíz `proyecto` sin repetir carpetas manualmente. Si se agrega una clase nueva, basta con sumar una línea de ruta.
 

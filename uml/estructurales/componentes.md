@@ -50,6 +50,8 @@ catalogo - consulta : provee
 ventas ..> consulta : requiere
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=TYwxDoMwDEV3n8LKRIdyAAaExB26oA5WaiGkxIbE4fyoAapu__-n_4ZslKzEANNIRkFnfSNl9FcBr3FVYTF0Lxaj7L54rxGaB7pRJZdgdN8r99cItwefvw07XJPuzHBasG37f5h4KwsnhoHlU2I4AA)
+
 La dependencia punteada comunica el uso del contrato; no es en sí misma el símbolo socket de una interfaz requerida. Para mostrar explícitamente ese símbolo, el siguiente dibujo usa `--(` desde el proveedor hacia el consumidor: el círculo y el semicírculo indican el ensamblaje. También puede escribirse en sentido inverso con `)--`; el significado depende de los extremos, no del orden textual.
 
 ```{code} plantuml
@@ -67,6 +69,8 @@ component "Catalogo" as catalogo
 component "Ventas" as ventas
 catalogo --( ventas : ConsultaCatalogo
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=cyguSSwqKc3N4UrOzy3Iz0vNK1FQck4sSczJT89XUkgsVkiGcpAVhKXmlSQWg6XLwEwumCoFXV0NqJiClYJzfl5xaU5JIsxALofUvJTS3BwA)
 
 La etiqueta identifica el contrato compartido. El ensamblaje expresa compatibilidad prevista, no verifica automáticamente las firmas ni la configuración de ejecución.
 
@@ -109,6 +113,8 @@ database "Prestamos" as db
 web --> entrada : solicitudes
 salida ..> db : persistencia
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=TY1NaoMxDET3PsXgfbLoMouQthco9ASyLIqI_7BkPkLJ3QtfaNPlzDzeXMxp-qol2FXboEkV3OvoTZp_-q0IVi0vYRBf6UsQ3zQV7S5MEd8BTxjxXSevQqy9RZCBn3lHgdGna4M0n5Tpr-rLYVR0r-7hHv5JX0dRfjg2Sbt3kxQyOSUyQfyYYk61277lFDZJOBzOvy84wXpRVl9ZLDx-cDyekRNOGDJNzaWxUrhIy6uWHw)
 
 `skinparam componentStyle uml2` usa la presentación UML 2 de componentes; `skinparam componentStyle rectangle` usa rectángulos. Es una elección visual: no cambia responsabilidades ni contratos. También podés declarar `port acceso` cuando no querés indicar entrada o salida, y usar `interface` con nombre y alias en vez de `()`.
 

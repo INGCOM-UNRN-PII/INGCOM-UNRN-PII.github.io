@@ -74,6 +74,8 @@ RepositorioSQL ..|> Repositorio
 @enduml
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=VY_BDcIwDEXvmcJigAzAoaoERw4FJrASgyySuIrTEzAVI7AYaiuV5GZ96z3932vBXKYYzIjugXeC3ZBJKRV0_P2kHaDCuCWS4GkAXEBVOEgqWQJ6yeb9548SObEspF_vBeJUKN_QEVxoFOUimWWTDeTZS-0ZKCtroeQY1xpVUNWobNfzaTbUda3tthZ7mBRNo2nfHMdAcWbBzeOwiJrWD9a-umZBT8lPMfwA)
+
 Las llaves ubican las clases dentro de cada paquete. La flecha punteada con triángulo hueco representa que `RepositorioSQL` realiza la interfaz `Repositorio`; las otras flechas resumen dependencias entre paquetes. La ubicación física de las instancias corresponde a despliegue, no a este gráfico.
 
 ## Sintaxis de PlantUML
@@ -118,6 +120,8 @@ nodo ..> datos : <<merge>>
 @enduml
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=VY_BDcIwDEXvncJiAAZAVlQJxA0OMIGbmAqRNJWTHBiHWVgMOSmi3H78npzvPmWSXILv0uM-zSQUYCb7oJGv-ekZbtE7lm6ZwWZPMnOmDVAC2zIgHqtlzM87kdhYraBJHaHAa-UcXTOm6FQ4R_fHD5RjqoLTBIgHyjRQ-t9SBm5bysCAuPexuLVwYZvfr2ksvv0mbDPVJyAqNKb7XrLdmqXvDhDvYY6iuI0U1qrKyFpOyZiuThS1ksoCy6gde55cCf4D)
+
 Las etiquetas junto a las flechas indican la relación que se pretende modelar; PlantUML no comprueba que se cumplan las reglas semánticas de importación, acceso o fusión.
 
 `set separator ::` establece `::` como separador para nombres calificados; `set separator .` usa el punto, familiar en Java. Debe definirse antes de los nombres que se quiere interpretar con ese separador. Por ejemplo, el siguiente bloque crea la jerarquía `ventas` / `dominio` y conecta una clase interna con otra; `set separator ::` podría usarse en otro diagrama con `ventas::dominio::Pedido`.
@@ -143,6 +147,8 @@ class ventas.persistencia.PedidoSQL
 ventas.persistencia.PedidoSQL ..> ventas.dominio.Pedido : usa
 @enduml
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=fcy7DYAwDEXRPlN4Ag9AgRiAAsQEFnFhKT_lOcxPQ4OEqM_VXeDSfeQUoE7QJl28duJwJgHo0uICjjVbscqbRov1bU07DK7lNHmCY1_DrxLz_P2miQYkLFriyOkG)
 
 El separador organiza los nombres en el dibujo; no crea paquetes Java ni modifica código fuente. Una dependencia entre dos clases puede justificar una dependencia entre sus paquetes, pero el diagrama agregado no especifica por sí mismo qué clases participan.
 

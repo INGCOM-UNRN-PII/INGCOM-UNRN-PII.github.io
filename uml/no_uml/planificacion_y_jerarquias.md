@@ -83,6 +83,8 @@ sunday are closed
 @endgantt
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=dZAxDoJAEEX7PcV0ViRECTUmWtjZE4oJO8E1yyzZGQqO4xGMR-BiRgRjNLQ_78_7mUIUozbIquYcw5VqhSkS2KbbPEmzJM2NoPbR4gAYCWofhKyRnn8SU-55vHknTsCSBxtaxy5U4FFUIAOLg5jy4ITGewD7KqKQLMBuHZgnocKKYyNAbE15ajtPLbFi7cYHwwBKoh9FPitWsS_R_4xFcmSN1CB0GGuHvoILdh3xu7Z2ei4XxHZ69xM)
+
 En la {numref}`fig-uml-no-uml-gantt`, las columnas grises corresponden a sábados y domingos cerrados: la tarea `Diseño de clases` arranca el viernes y se reanuda el lunes siguiente. Las flechas muestran qué tarea bloquea a la siguiente y el rombo final destaca el hito de entrega.
 
 ## Mapas mentales
@@ -139,6 +141,8 @@ left side
 @endmindmap
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=PZBBasNADEX3PoXWc4qENqUOhQTaHECZUYLKjDRI4xAfqcvSI_hixY7J9n39x0cbb2itsKSCtQtwNL0aFow8_Qn0fRcCvA2SsJA0dSCBPd6wCyHAF1d1GKFMP02T-gK3ZnTNC6d7pBpZheYIDsYkbTUj6Pmb2lraScTqQ8Yyn-jC3slIIiOMUDVzUbuwF-0yXRo4J5qdL5g5YYIREjtNv4_q0QY6o0NUgf1JuK2UJXJldfg8fPSvD4jN5oGQ6KnYkKT1I_8)
+
 La {numref}`fig-uml-no-uml-mindmap` coloca `Programación II` en el centro y distribuye dos ramas hacia la derecha y una hacia la izquierda gracias a `left side`. El nivel visual coincide directamente con la cantidad de asteriscos en el texto.
 
 ## Estructura de desglose de trabajo (WBS)
@@ -190,6 +194,8 @@ Los elementos de la sintaxis son:
 *** Casos de borde
 @endwbs
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=LY5BDsIwDATvfYXPeUUF4gZSRSXuTmLAqIkrO6XiSZx5Qj-GEvU6O7va3gpqWb11Dka2QgkhEhzYTyyFAnbOwUUiTVJ5lMSZpXPOwZm9Cnzg9KI0T6gNjhK4wkG3rxVMVYWB1Op2DozNutIsxkWUBShDoiS6R0fUR71gkQA1PPndJm6kfOeAgbdfbuKgC3k0WDIXVEbb6yZWn3rRSF1POa7e_g)
 
 En la {numref}`fig-uml-no-uml-wbs`, el proyecto completo se parte en tres bloques principales (`Modelo de dominio`, `Persistencia` y `Verificación`), y cada bloque se descompone en tareas concretas. Esta vista no dice *cuándo* se hace cada tarea (eso corresponde al Gantt), sino *qué* compone el alcance.
 
@@ -243,6 +249,8 @@ Hecho
 @endboard
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=LY9LCgIxEET3OUXvcwlFgx8YEEX3PUk7BjPp0N0DXslzeDGJuCt49QpqpYZiI6Mkd6KaMlUj5yG8GouhgFAPBJvLzXnYclxmqh2cw3o7BBcqNOFJSNl5OMyt0L_Q5PNWw5md93DDkhMKqHF8QsrauOaxUGdBo-QxCxipKSSC47Vmc3uKjz664XrP0yIosBNMXYKBExUUiAWVFEZUciuq6ffkCw)
+
 La {numref}`fig-uml-no-uml-board` separa el trabajo en tres columnas. Dentro de `En progreso`, la tarjeta `Implementar préstamo` muestra sus dos subtareas sangradas, lo que permite ver el avance concreto sin perder la vista general.
 
 ## Cronologías
@@ -281,6 +289,8 @@ Los elementos de la sintaxis son:
 [Coloquio final] happens on 2026-06-22 10:00:00
 @endchronology
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=bc-xDoIwEIDhnae4F2hyraQiE4lxYGNwIw6XUqEJ3tUDBt_eReLC_uVP_mZZSdcwqbDMMn6KvuUUksAQIWy60EAPmCjnyAsIg0PnDZ6M9YCXGrFGLPpO0ysqZNKQaD7wpXFnsOXub7xqHAnuXXuAvcEKbLXjq8zy3pLAM_Fh3BvnwOLPN5GH_84X)
 
 La {numref}`fig-uml-no-uml-chronology` ordena los cuatro hitos sobre un eje temporal horizontal proporcional a las fechas declaradas. Permite visualizar de un vistazo cuánto margen separa un evento del siguiente.
 

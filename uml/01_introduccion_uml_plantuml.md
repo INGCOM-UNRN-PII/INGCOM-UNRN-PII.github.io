@@ -64,6 +64,8 @@ UML 2.5 distingue siete diagramas estructurales y siete de comportamiento. Dentr
 @endmindmap
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=ZZA9ToMxDIb37xSeMzAgsRcVBiQqKvGzm8RURl-cNLa5D2fgCL0YShMEEpvfHz22vFHDZpklZaxLgOfdPVxeXC0hwK1a82jecCVdQgiwXVHn-PD6TlamXXItQmIzuyGtK9PB6Sz3eHT6yX6hEEuuTmo4WtTeeCwawGaYmcTK2IFaFBKB6zCuo_EHJ0xntTt9Hp0Fe6Mj0zztTowaxsinL-lGgEeKThIZh9yW7MIR_zReWLuAAwk1XDuS_2GemHItumxI0vzeNw)
+
 El árbol cuenta siete hojas estructurales y siete de comportamiento: casos de uso, actividad y máquina de estados, más las cuatro hojas de interacción. «Interacción» agrupa esos cuatro tipos; no suma un decimoquinto diagrama. La visión general de interacción combina la coordinación de interacciones con una notación basada en actividad.
 
 Los estructurales describen tipos, instancias, agrupaciones, componentes y su organización. Los de comportamiento describen acciones, estados o interacciones. Por ejemplo, un diagrama de clases puede mostrar `Pedido` y `Cliente`, mientras uno de secuencia muestra los mensajes de una operación concreta. Ninguna vista, por sí sola, explica el sistema completo.
@@ -181,6 +183,8 @@ endlegend
 @enduml
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=PY_BbQJBDEXvrsINkAJyQBSQSJxyN-O_u448YzT2VkYJNIZAJMf_pCe9f8qSWXt3cizFFTxt3YrVJlpZDCorB5-hppGs4H0IX-ziFoUmtEEUk38sSzitX90Wa6JCS0Rh8ncoPJ4mftGvHtRcMvmMmTHkb01kSQ96Yz4cjv-QPznDrVkJOVYMJeYv4cXRNmEbak1eYRMuze638Xxgq6l8EIa-pROG7t0f)
+
 La flecha relaciona `Persona` con `Prestamo` en la dirección indicada y la etiqueta «solicita» comunica su significado en este ejemplo. La leyenda explica la convención elegida; no agrega otra clase. Para pedir una disposición vertical, reemplazá la directiva de dirección por `top to bottom direction`.
 
 ### Notas y formato Creole
@@ -225,6 +229,8 @@ Aclaracion .. Pedido
 @enduml
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=RY9BDsIwDATvecWee2i_AELc-YKVuGDkxJWT9Fe8go-hFCGuu5rV7Kk28tazhqhUK26cJFko1hgu90eDrb8QmKaLlVU8k08TnHepBFZEK42LJJsDsCzXJ-dNDVXyprJKpGTLMnjs7EfgIG_vV-xq9SikrDZ2x5xz7dooWeCSMFy-QlRxjkpOUawE4KrYDjVsnRODxxnsFN8vm__sn8E8_86cuKSe9QM)
+
 La nota de la derecha describe una responsabilidad con énfasis y una lista. La segunda tiene el alias `Aclaracion`, que permite conectarla con `Pedido`; la línea punteada vincula la nota, no declara una asociación entre clases.
 
 ### Temas y parámetros visuales
@@ -250,6 +256,8 @@ skinparam classBackgroundColor white
 class Pedido
 @enduml
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=HcnBDcAgCADAv1PYTUy7QFcgQioRxCCm6zfpfa-sAI-tko5opJSnAI-0Oo8JDpqrwFon1P647YGXiXl-Gwelv_JNyGip0MCt8gE)
 
 En la directiva del sitio, `:theme: plain` es una alternativa a escribir `!theme plain` en el cuerpo. Si se usan ambos, tené en cuenta su orden y evitá definir configuraciones visuales contradictorias.
 
@@ -280,6 +288,8 @@ class $nombre
 $marcar(DOMINIO)
 @enduml
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=PcwxDoAgDEDRvaeAhEFuweDCoHgFpDUhgWIK3N9FHX_y8l0fUcasBTTSlZnUGja_-6AOwowN9C0tEU4hZWqUFGUx3OopZCGV2Lt6EzQx_hg-_O4sOGKctTw)
 
 `DOMINIO` se sustituye por `Pedido`; la llamada a `$marcar` genera la declaración de la clase. El resultado visible es una sola clase. Para compartir definiciones entre diagramas en un entorno local con PlantUML se puede escribir `!include comun.puml`: el archivo debe existir y contener instrucciones válidas. Tené en cuenta que en `dibu-web` no están disponibles las inclusiones de archivos ni las bibliotecas `!include <…>`. Versioná siempre las inclusiones locales y evitá depender de recursos remotos cambiantes.
 

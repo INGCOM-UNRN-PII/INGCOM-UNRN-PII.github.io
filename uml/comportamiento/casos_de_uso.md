@@ -134,6 +134,8 @@ Identidad --> Validar
 @enduml
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=XZLLbcMwDIbvmoLw3RkgCIwA7SW3oAF6ZyQmZSFLAUUHBdoO0xk6QhYrLNuKmhv58-NDIrdJUXTovfF0UtAIwuc3BcdCVjkGg1ajQHOIlmMDmCBb_2Rw0VJQyuHnyS4AyZUzQ8COgrJDl8Hd4pmxFYazJ2gOnJR6HOkjHz1HJYsNfBqAIZHFRNA8xZAGryhgUW8_Pp6nwYpewy-USK4oQO_UXzxKRhe1Jl_Rs0N5mHJWa_AQPVse-8tUBi7CUUaFMSft736duAunKD3KzJePmGUDdSKsVl0JwRo2Gw7WD466zkB5QKaWyR-hx2olaQTpQym4zIWoNO89nuq_AdgPQfPuMp749hvWOXAl4RPb-jHgyEPK1wFAweW65ttMN9K2XbWhu1baTdLmq23LDZUTyeSyii0FN_T-Dw)
+
 La figura distingue tres relaciones diferentes. El actor docente hereda el rol general de socio. Reservar incluye validar identidad como parte requerida del flujo descrito. La solicitud prioritaria extiende la reserva en el punto indicado por la nota; el caso base sigue teniendo sentido aunque la extensión no aplique.
 
 ### Dirección, notas y estilos de actor
@@ -177,6 +179,8 @@ note right of C
 end note
 @enduml
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=RY7RacNQDEX_NcXF_8kIJeAR3gTKs-KIPkvhSW4IIcN0ho7gxYJLob-Hey7nFMk916VRk0siHV3na2LSLjXVjeJT7cadF3BN7yUfTcB3CV-EfhGG4lV9AAcK7R7b3ATDyLl9N599wJOANaRy7Nwt1pbcUf8XHBjpRQWHwwdGMk_5a_ELRgKK9C-t6pg0bm56boJQI0BNq3JHSOj2Y0cSm7Af0ElsWpf2Bg)
 
 La nota aclara una regla que no conviene codificar con la forma o el color del caso de uso. La información relevante permanece visible aunque se cambie el tema o el estilo del actor.
 

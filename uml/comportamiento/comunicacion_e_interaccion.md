@@ -82,6 +82,8 @@ Controlador --> Pago : 1.2: autorizar(total)
 Controlador --> Cliente : 2: informarResultado()
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=ZY6xCsJQDEX3fkVwqoOCjhlEcHIT_YLYRom8vkhe2sGvl9dqn-B2E87lnn1yMu-7UOn1wY3DognC0RnhMIUFUPrmAml000CtGsKJW2n1UF5TpdxzTeLA0clEEY5zHvFyzvST7opwYRukET3RfSJzqKqPEaxWu98pQNggNBpvYh3ZpFYvq18kV8pcbqw3CMaJbSCrxblL_408O7JbBOpdTV5ktatT-Ie_dghbBIk3zTJnTn1wGn32HNu-C28)
+
 ### Condiciones, iteración y respuesta
 
 Las etiquetas pueden incorporar condiciones entre corchetes y marcas de iteración, por ejemplo `[stockDisponible]` o `* para cada item`. Para distinguir un retorno de una llamada se puede usar una flecha discontinua `..>` y numerarlo según la convención local del diagrama. Como PlantUML dibuja enlaces asociativos, las flechas y los rótulos son una codificación visual de la comunicación; hay que mantenerlos coherentes y explicar cualquier convención adicional.
@@ -119,6 +121,8 @@ Producto ..> Catalogo : 1.1.1: datos
 Catalogo --> Vista : 2: mostrar(resultados)
 Vista --> Cliente : 3: presentar()
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=VY_BasMwDIbvfgrRUzKoIe1Nh1HoC_S0y9hBtc3wcKwgy33-EScx9CZZn_z9uhUl0Tonw8-_4BROLsWQNSDct-IEVI66QyXIK7rICHdSSvzLG7Y3nYsaZoSHsK9ON-ZoOvOKRQnhQVkpJWrQ1_pmzK6F8_mz_w0IE8KzFkcyOIkaJPJo-nhlD8fK2ukDwXEuNSnJMML3QkLgyBMsO_dj-oa17yo72QnBk3J5d7SIgHBBmLmokAwSmsRzGc02bsH3IxCuCIuEEnILYm4h-zqnfw)
 
 ## Diagrama general de interacción
 
@@ -170,6 +174,8 @@ endif
 stop
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=dY4xCsJAEEX7OcWQKrnCpjCQC4iF_bA7Gwc2uzI7ETyOB7DyAIK5mBjBzu6_Bw_-UI3UljnBNsAdKUkgRU-qYqUHidi-nuMX8bLekoSy69BOnLGt670DRKccHUo2VvJe1kfGZk9TwSv6kqPoTJtteuBUGdtc_mVjUeVJfg8-SQ4SwR14kmpKisp1SUah9FCtnGHgHJY5vQE)
+
 ### Referencias en ramas concurrentes
 
 El mismo enfoque puede usarse cuando un proceso coordina interacciones independientes. `fork` y `fork again` abren ramas paralelas; `end fork` las sincroniza. En este ejemplo, luego de preparar un pedido se notifican dos interacciones diferentes. El uso de referencias textuales hace explícito qué detalle debe buscarse sin confundir el panorama con el contenido de cada secuencia.
@@ -205,6 +211,8 @@ end fork
 :Completar registro del pedido;
 stop
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=dY6xDcJADAB7T2FljE8TRI9Ywfr3RxZ-O3IcCtZiBBZDCjXdNae7ZU-KPIbCCVDu3KQ5VrcuMaj5DN3jAYgluBcUSw6qVT5vw-nmKV0qBZJiVWFLnn4G0kpif7xLzYNUXhQo9mRLCvFpBraGZ65cfWzKSYHBq-wZjo0Vt3Nvhj19g4WtHUO_)
 
 ## Resumen
 

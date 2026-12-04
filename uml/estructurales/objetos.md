@@ -56,6 +56,8 @@ object "segundo: Nodo" as segundo {
 primero --> segundo : siguiente
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=Vcw7DoMwEIThfk8xokciKZGIOAF3cOIVcrT2ItubJuLuNDyS9td8M5bqcrUopM83vyqaJYfIWXtM6rWBK9gLvgR8nGjGgFtH60kKz5b8L9nLH7l3BJQwW-BUGQOSidBKx33bPk7XX0MaOXmLsgE)
+
 En Java, si `Nodo` tiene campos `valor` y `siguiente`, la línea puede representar el valor de `primero.siguiente`; no copia el segundo nodo. Para depurar una lista, compará cada enlace con el recorrido esperado y revisá si termina en `null` o forma un ciclo accidental. En árboles, examiná hijos y padres; en grafos, buscá referencias compartidas y ciclos, que pueden ser válidos según el modelo.
 
 El siguiente ejemplo muestra dos referencias hacia el mismo objeto. Cambiar el nombre de `ana` se observaría desde ambas inscripciones, porque el destino tiene una sola identidad; los valores de los slots no crean copias.
@@ -92,6 +94,8 @@ i1 --> ana : estudiante
 i2 --> ana : estudiante
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=bc6xCsIwEIDhPU9xZO-QjAGljoqCiw9wTW84aS6SS1zEd5dmEApdf_jgH7ViqS0tJk9PihUsCga4U9EsaAEVUBA-BkBymgrBAexJ0JrvX7ALcBaNhV-Rs3TErpvYiuaVXPC9NX7H-K153K4rYQfDcOwbAUhrmxmlkmG_30eSuaXlBw)
+
 ## Mapas y enlaces a campos
 
 PlantUML permite `map` para representar entradas `clave => valor` y usar `::` para conectar una entrada concreta. Es una notación de la herramienta para visualizar estructuras; no sustituye la definición formal de un objeto UML ni exige que el programa use exactamente `java.util.Map`.
@@ -123,6 +127,8 @@ object "ana: Persona" as persona {
 }
 agenda::ana --> persona
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=NY1BCoQwEATv84omdy-yp4Di_sAvtDoIkkwkiafFv4sr3pqiqB5KZa5HDBK5g6vaQvwEoBFdj1FzSUYBgq7c0s0-rZySpk3nCkejfy0HFuzP_kcsxSkrOriv0ckpz4H3d71p-leWQW05YrgA)
 
 La representación mezcla una referencia a un objeto con un valor ilustrativo. Un mapa Java real debe declarar tipos de clave y valor compatibles con las entradas elegidas; el dibujo no comprueba esa declaración.
 

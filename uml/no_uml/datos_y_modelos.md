@@ -90,6 +90,8 @@ Los elementos de la sintaxis son:
 @endjson
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=PY8xTgNBDEX7OcWX00ZBBGimWsp06VEKZ2NmJ5r1SF4vBVEKjkPNEfZiaFaC9n1__educja_TlXDZshpKDkNDuqrOvdeCQ8gGTkXCrcAkNbxbEIR9KqM4_Jt8knblhRJfK0U8bh_en5ZEfeePxpym2UlI7tY5oki3uhoNRmP3OflR3E40Ba0fJUkZ2M6rff_HhFtHn8yEcTK3aymO7nMO7ZVAiCXIu9VW0PnUgJwD_fQiV7ak78)
+
 La {numref}`fig-uml-no-uml-json` muestra la raíz con sus cinco claves. Los valores simples (`nombre`, `legajo`, `activo`) quedan en la misma fila; los valores compuestos (`materias`, `contacto`) se despliegan en cajas hijas. La fila del correo aparece resaltada, que es lo que se pidió con `#highlight`. Este recurso sirve para llamar la atención sobre el dato que se está discutiendo.
 
 ## Visualización de YAML
@@ -145,6 +147,8 @@ servicios:
 @endyaml
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=VY_NCoMwEITveYolPbdNaw6Sk68S7RIXNAnZ9e_ti1paehrmG_hgGhZfZPPjoC49hX6g0AtoxjJTR4k13EEv2B6ZJyxyMqNySRt2khz4PEVBNWNhStHB4_ZUX4FTAAu2ewDQ6ANGBzFQXA_yUZ4zwBV0bVxt9K9bWzlrq520nvFflBNLKMiqwfjaX7wB)
+
 En la {numref}`fig-uml-no-uml-yaml` el nodo `servicios` se abre en dos hijos (`web` y `base`), y `puertos` se muestra como una lista. Resaltar el primer puerto indica, por ejemplo, cuál es el que se expone hacia el exterior.
 
 ## Visualización de HCL (Terraform)
@@ -192,6 +196,8 @@ resource "aws_instance" "web" {
 }
 @endhcl
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=RY3NCsIwEITveYpl7xW150KfwIMvULbJ1gbyI5utRaTvLgmIc5z5ZmYsSqKrDUa45E0sA9JeJp-KUrKMgDvPCB8DQNHDXwMgRd-dabaOl8u1RwPwq036fnJFtD9FbyXXUOlRYGhTADeKDSgsL--ydPWmJfcc2voiOSknV93DHGbk5FYbvg)
 
 La {numref}`fig-uml-no-uml-hcl` presenta el bloque como un árbol: el recurso contiene sus atributos y el mapa `tags` aparece como una caja anidada. Para documentar una infraestructura completa, conviene dibujar solo los bloques que se explican y no el archivo entero.
 
@@ -293,6 +299,8 @@ mat ||--o{ ins : recibe
 @enduml
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=hY_RagJBDEXf5yuCj4X9gUXElwqlFPoL2ZmgqTPJksmCVvvvZVetVil9zL3cnHuX1dF8KDlsOBFEtpgp1C1Lj4YFMgv5vidQ842GQOLse5g9Vx8SozjNACtQdTgEgKdMa_xQaEGG0pHBfP7-ulgEgKYZbdHSGUELTjsfBewpZ056lagg58v5dSW-oZMxTriCZ1zUxOtL-D9YNErsWn_a3b5_kRqN-8gqE4KlnhCc_lzzOHZ1sh96nXVRx9_06nA8No0eJmALRpj5E8O48M6I3FFYkqSh5G8)
+
 En la {numref}`fig-uml-no-uml-crowsfoot` hay que leer cada línea desde ambos lados. Un estudiante realiza cero o muchas inscripciones; cada inscripción pertenece a exactamente un estudiante. Lo mismo vale para la materia. La entidad `Inscripcion` resuelve así una relación muchos-a-muchos entre estudiantes y materias, que es el patrón clásico de la **tabla intermedia**.
 
 ## Entidad-Relación en notación Chen
@@ -372,6 +380,8 @@ Cursa -M- Materia
 @endchen
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=bY9BCoMwEEX3c4q5gDcIoVC61DtMk1GnjZOSjAUp3r2oCF10_d_n_X-pRsXCyAqsJrbgrdochdQYP4CYeKBHRueevHgPiJqne2FA7DmM1FEARI4U0bnIRd4cd8w4cZ91a05zMvEeVjgdLRkXoV0QcpThj2AFKJzIJGsd5YXXudSjodloi3-WNl1zAHBgTducEriwxu3gFw)
+
 La {numref}`fig-uml-no-uml-chen` expresa lo mismo que el diagrama anterior, pero en un nivel más abstracto: no aparece ninguna tabla intermedia, porque `Cursa` es una relación muchos-a-muchos con un atributo propio (`nota`). Recién al pasar al modelo relacional esa relación se convertirá en una tabla.
 
 :::{note} Crow's Foot frente a Chen
@@ -427,6 +437,8 @@ digito    = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9";
 @endebnf
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=PY_LCsIwEEX3-YphVq1GfNYHodBfqXYqWTSRNIKg_rvkpnVzuMwc5tGMsQ1Rrq5X8noEGa13VFOUMFjnNb2p4CXTh3jFpZ7r9DVqjkQ19e0t-pDtBex1snM5yVOC7J6DBJ-kgjX9t2riko2aujA7e7cRR-SUJk0Jfd5g1xbcgXvwAFbgETyBZ_DCRjXiuvT1Dw)
+
 La {numref}`fig-uml-no-uml-ebnf` dibuja una pista por regla. En `expresion`, tras el primer `termino` hay un lazo de retorno que permite repetir "operador + término" las veces que haga falta. La precedencia de operadores sale de la estructura: la multiplicación está definida en un nivel más profundo (`termino`) que la suma, por lo que se agrupa primero. La regla `factor` es recursiva (vuelve a `expresion` entre paréntesis), y eso se ve como una referencia a otra pista.
 
 ## Expresiones regulares
@@ -462,6 +474,8 @@ El cuerpo del bloque es la expresión regular, en una sola línea. Sus piezas so
 ^[a-z]+\.[a-z]+@(unrn|gmail)\.(edu\.ar|com)$
 @endregex
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=cyguSSwqKUpNT63giotO1K2K1Y7Rg9AOGqV5RXk16bmJmTmaMXoaqSmlMXqJRTXJ-bmaKlwOqXkpYG0A)
 
 La {numref}`fig-uml-no-uml-regex` se lee de izquierda a derecha: primero letras, un punto, otras letras, la arroba, un dominio elegido entre dos, un punto y una terminación elegida entre dos. Cada bifurcación del diagrama corresponde a un `|` del patrón y cada lazo a un `+`.
 

@@ -99,6 +99,8 @@ R is 1
 T is 25
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=TYxNasMwEIX3c4pBJ3AL3rs4m9BAwPEFxtLQqJU1ZjRK6bF6hl6s-GeR1XuP7-N1xUitzglUploMXS_ZVBIFUYdUsAcv2cfC6HrKlDAwBjIpGz3BFDPpD7ob__3uNMVistEBfBL_hW7gJJ_73eUdv6PdcWGNErBtYH2VD3QjzwsrWVXa1BG6BnqMBc-ZvMWHwGldlzgpw7DWBsY1Xhvo2sN9ezKvvi4UZHdfDreFjnOoc_oH)
+
 ### Marcas absolutas, relativas y cambios de estado
 
 `@0`, `@100` y `@+50` anotan instantes: los valores absolutos se miden desde el origen temporal y `@+50` desplaza 50 unidades desde la última marca. La unidad depende de la convención adoptada y debe indicarse; si se trata de milisegundos, es útil escribirlo en la nota o en las restricciones. `is` asigna un valor o estado a una línea en un instante.
@@ -134,6 +136,8 @@ S is Procesando
 @250
 S is Completa
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=NcgxDoMwDADA3a-wWLsAErulTt0QeYFJMlhK4ip2eD8L3Hhkzt1HLdD1HOY4BS0SxUeakA0D0AwBxfDXOLpcDLTMTx05yimJgT7bU3vXmI1bUqD1za_Wf8nOQLmlUcsN)
 
 ### Duraciones, intervalos y mensajes entre líneas
 
@@ -176,6 +180,8 @@ B is Procesando
 B is Respondido
 A is Recibida
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=PY3BCsIwEETv-xVL74VU6EWkpFXvUr8gbfawkDQlm4gg_rskBY_z5jGjJZmYsncQw5IlYXN1TFuiBo3g-KdPii-2IVY8gVYwIgveZadoNhtgKvHGsoeNF0cw6k4pbAecdNcrPKMExyunbKE2l3ZAfarNx5s3dr3y8oUiH1uPGFaSul28A85UDizbcPzPtPLC1oCmzWbvfg)
 
 ### Intervalos destacados, escala y notas
 
@@ -225,6 +231,8 @@ S is Estable
 A is 0
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=bY47S8VAEIX7-RWHWAsbwSaIJMXtbrdYWE7MeLMyuxt2Nj4Q_7tsFCurw3nwcUarXOoelUqed6vovCTLpQMbPM0hcflANymXyEc4kT2xCnrnmm2yhXdRo9GRRzCcrPKsQlMzjsbe_RYPcS6sft-k8JJ_-p5SroKaN-RneAw4KeRFYIIYFoEkRDsguLu-x3hz6zDgs4htu1hliB08_qI1XFYNl7Uer2pG216dW_IoqvkNA14lVU6MRfCHoAb9_7ukZY_6DQ)
+
 ### Reloj y señal analógica
 
 Un participante `clock` declarado con `with period N` genera automáticamente una señal periódica de referencia, mientras que `analog` muestra valores numéricos a lo largo del tiempo. La elección de forma depende de qué pregunta se quiere contestar: pulsos de sincronización, cambios discretos o evolución de una magnitud.
@@ -266,6 +274,8 @@ T is 23
 @200
 T is 21
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=PYrNCsIwEAbv-xQfeYIk2vuCRz1JX2BpFo0mTckPfX1BaG8zzHDrUvvIiZZUli_MU1P5ICjy0NarFgNpuD3u2GN_Y9MaS8BkSVZJ5QUza960Sh9V_utMbGlGbPCWeDrYEzt7yJXYneVC7M_iiHUNI6cf)
 
 ## Resumen
 

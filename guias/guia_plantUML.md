@@ -40,6 +40,8 @@ class Persona {
 @enduml
 ```
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=FcjBCYAwDAXQe6b4R0XcoSMITpCaooU0hbT1Iu4uvuMLrbP3UZQO5dawJW_VGA8B69492wmrJXr6I1tHEhYClrtmwcVR2aeZXgrJZBT9AA)
+
 *Los símbolos `-`, `+` y `#` representan visibilidad privada, pública y protegida respectivamente.*
 
 ### 2. Interfaces y Clases Abstractas
@@ -56,6 +58,8 @@ abstract class Figura {
 }
 @enduml
 ```
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=Vcs9CoAwDEDhPafIqPQGTp08gnv6o1SihTTtUnp3QXBwft-zRUm0Xgzp1ig7-YhbZgpZsAOiaZlJpnnBllOAAUCuqJBX9Eyl4JqOKvTa_qWBJiRXz99o4x3qxQ8)
 
 ### 3. Relaciones entre clases
 
@@ -81,6 +85,8 @@ Departamento o-- Profesor
 @enduml
 ```
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=ZY8xTgMxEEV7n-J3ySI5J4hQVqSAAmkr-sE7Gw2yZ1Zju0G5EDVHyMXQQjr69_TfP9VG3nrJYYdndtYkhD1XdB3CqFIo43iNERO7Wwg7vJQ1c2FtlOT2rZgZoo19oc_wZplmcxyvhwMm-qA_ZayW5I7vk6klBg1hYq-mhBgfcRbnlMR045-srFblLjRhZXRFxNLZGw9h7M3wECNerZn_TlycL_TfmG9f75KHcOaVvNHWbbDtj9vC1TycWOde8g8)
+
 ### 4. Cardinalidad (Multiplicidad)
 
 Podés indicar cuántos elementos participan en la relación añadiendo cadenas de texto entre comillas sobre la flecha.
@@ -92,6 +98,8 @@ Empresa "1" -- "1..*" Empleado : contrata
 Empleado "1..*" -- "*" Proyecto : trabaja en
 @enduml
 ```
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=Pco9CoAwDAbQvaf4yChY6Ork0t0rRJtF-keMg7eXgrg-3noZq90lu1i6ysWgQJhnUPB-IsTSs3BqWHC0asrG7rfvjD0RNm2PHDaqKe98MqS6VWq6S34B)
 
 ---
 
@@ -112,6 +120,8 @@ Izquierda --> Derecha
 @enduml
 ```
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=cyguSSwqKc3N4cpJTStRKMlXKMpMzyhRSMksSk0uyczP40rOSSwuVvCsKizNTC1KSYTyXVKLUpMzErng4gq6unZwUYfUvJTS3BwA)
+
 ### Notas y Comentarios
 
 Ayudan a documentar visualmente el diagrama.
@@ -126,6 +136,8 @@ end note
 @enduml
 ```
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=PczLCcMwEEXR_VTxKnAN3qQEFzBYL7FAGoX59B9MwNvL4e6R6llzyDk0AkeUel9iKwnvnyux3k8FXpGKmxLOrzNoqQIoylB_hsaB6JGcugmt4b7JTms1xw8)
+
 ### Agrupación por Paquetes
 
 ```{code} plantuml
@@ -136,6 +148,8 @@ package "Sistema de Facturación" {
 }
 @enduml
 ```
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=cyguSSwqKc3N4SpITM5OTE9VUArOLC5JzU1USElVcEtMLiktSkzOPLw5T0mhmktBITknsbgYJg7nu6SWJObkpHLVcjmk5qWU5uYAAA)
 
 ---
 

@@ -82,6 +82,8 @@ modelo ..> perfil : <<apply>>
 @enduml
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=VVFBbsMgELzzipHvyQMsiiL1XClSX7A1GxcVA4JN1CjNY_qAnvqEfKwycWr7BAw7M8ywK0JZjoNXiboP6hnNnnNxRTh0jhpQQeJ8cB5apxwPzrMxuCig81QKmudxqXMDC40gQ-vHvhgzj_4rC1cCF-HMUVyK0Ho6nNPDABB684QWr5Jd6BVwVVixNpsvs_BtwZ_Cobjbb1BAiMLIrn8XxMOSV8Uvd_UQx5vbN07U3X6oOgRbueo6t_ISLfsIyzhxEJoS38G5jT1bZ8cwi6i1gfVT7mOLiE9oUsVKs_afHLZb8_iGFlpTSv5sjNpxsMfB_wE)
+
 La flecha `<<apply>>` va del paquete que utiliza el perfil hacia el perfil. La flecha de `Persistente` hacia `Class` usa un triángulo hueco de generalización como **aproximación gráfica**: la extensión UML normativa lleva triángulo relleno. La etiqueta «extensión» evita confundir la intención con una generalización real; para una notación normativa exacta se necesita una herramienta o representación que ofrezca esa punta.
 
 ## Sintaxis de PlantUML
@@ -139,6 +141,8 @@ package "API" as api {
 api ..> rest : <<apply>>
 @enduml
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=VVBLasMwEN3rFA_vk-yNKlJKF4UUTNIeQNhjV1SWhDSGfJpT9Qi9WLHi1PVKw5v3madtYh156K0Iuv7UHaGoKLbGYv98eCugEyIlhpQh-tZYUgoXAdRWp4TiaXwyawTo_XUHKXtinfdKzcw91UNMfnLMM6RMTJE8n8LdF4gDa5Q4cDSuE8BV4E-wWn2pOakEHZlcMj_fTgDOMyGa7oPh27skW16yZ-17Q-48Dg6b0ZZck1XiOrd_rF7yjTqYf0Wn6ytqTOMTpJyA3HAZvKTOlR5QbMINLJbZY9R6rW4fXUJKHYI9KSW25Jqht78)
 
 El perfil describe la extensión; el paquete API la aplica; `RecursoPedidos` recibe el estereotipo. Mantener separados esos niveles evita confundir la definición de una propiedad con su valor concreto.
 

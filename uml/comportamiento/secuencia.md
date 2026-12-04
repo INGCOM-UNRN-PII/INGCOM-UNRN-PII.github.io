@@ -119,6 +119,8 @@ UI --> Socio : mostrar confirmación
 @enduml
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=XZE9bsMwDIV3nYLw5AD1BTwYgePFW9HAB6AltVAhiw4pGei5unXNxQr_JW43Qvoe3nvkWSJyTINXqCMxZFfSjjJAgWVSPaVgkL8ge8UQ0XsEY4GtWJ5QFrBrlaYQmTxkl3VAQ_y2MguyPSuDEXsUC9kFI3r6oKZegKZWt2TT_EGrBU5OSDa1R6WWPFBU0LVQgpB32kXcbXInfTiprp2JzQ7KPSjnMqtb8wIrhzq6CaN9JNslRQVNDSX0STRy42Sk4Hpv83-6plZNDcUfM_tph9Ejg3nIlLFHydOlWlpBCWPqvdPI-VbkuhUzeHrie-tw_xks0-EER4O9y7yEoloPCCUMJJGRQVN4dzygdvfvoM42mDT4Xw)
+
 La figura separa la interfaz, el controlador, la base de datos y la cola. La respuesta vuelve desde la base de datos antes de que el controlador confirme la operación; la publicación asíncrona no obliga al controlador a esperar que la cola procese la notificación.
 
 ### Activaciones, creación, destrucción y organización
@@ -175,6 +177,8 @@ destroy Auditoria
 Sesion --> Cliente -- : nuevoToken
 @enduml
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=bZBBbsJADEX3cwor3YBQLpAFoilLFhX0Ak7GpVaTMfJ4IjhOD9BVj8DFqoSUQMVmpBl73n_2KhqqpbZxmExCaitSh7WJwkvDFIzcAdW45gMGg2xH2nHNAp4gUuTzT8gAI-wosgRXyRGyV9LI0SjUjHACTJ5N9PyNGTxteP9hZZPIeTSsMBJkZX-OPAkUB-C6vA_e0p6j6RB8S8QIz5cro6PgoZKjG9UhX45isFhAAUpBOtSZySeFuRtL-RLWJRTQYcN-qq5LyKf_xd-00J2_-j5XK6ER3EpOIhP6-jbkDzOgbgeRuufN5m5quQusJbyztujlv-k-ofamIVEnb491Lz1enKd-bacHcvkSrovKoYAJ51YUfGqbXw)
 
 La caja agrupa elementos relacionados con persistencia y auditoría. La línea de vida de auditoría empieza con su creación y termina explícitamente; la de la base de sesiones ya existe antes del escenario.
 
@@ -259,6 +263,8 @@ deactivate C
 @enduml
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=bZExTgMxEEV7n-KLKhS5QIooYmlokCAn-LueRIO8HjP25nC0XAztJgQQqT3vv--ZXW30No0pcGjm2NugFgq96aCFueGus9zcEqP5q1TxE-_Aii5ENvasgo6NyY4W3ieZZCYSEQXZmh504KCWpS7USwiLAustOmzg50RfJa2NT_uH5_u5iZ7YBF1IZgXFHAMjMT8HoFvgixMbDDYWt57-qLVY1l6TRsbVOQ0_o-uLNP6ZC5JjYGpoFlmRWGG9s17HktSb1nxQH_m9lNWsKnQcJ3qkX2vlJgH4H1DEq9amvpCSqqC4HZ0jHTxptSu2xcsMTH3Sgb66GLtLg8glIMewhByYGsF0_PzIkDcZS6KfP7Deng-MDTQfbG4PzTfWEeXXEXaS4zSmLw)
+
 La repetición comprueba cada elemento de la lista; `alt` separa los resultados posibles y `par` expresa dos tareas que no tienen un orden total especificado. El diagrama no afirma que la persistencia y el envío sean atómicos; esa garantía requeriría otra decisión de diseño.
 
 ## Ejemplos con Java y objetos
@@ -320,6 +326,8 @@ deactivate Controlador
 Vista --> Socio : mostrarConfirmación(id)
 @enduml
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=dZIxbsMwDEV3nYLw5AD1BTwEAYIOXVMgOy2pAQtZDCg6Rc7VI_RihS3Zdep2E_2_3icpH5Ki6NAHg1ZZoHplS1wBJphOpuMhOpQ7VCefvNzwTP5j0s-UFI3lqMJhkY-5Dl4mUynRsRgflfQO1REVA19yylwsauFMYjkbh4odJr-oJ3_lRMpyL75SEhsz9Q3NPjcILSQOZElRyuWaUhd3JsvNft0jtCDZJHUaOS_uCbIdrdIN1T-MtL46ksow0EI3JIvy_O77a0ApkYvebGJnp7Hix5R59F8J5TO0YDkmlYFWjfrC2JnZts2R_7jLBqGFy4DiUOpiHnk_8pZJ7hG32r3l-EbSo6Wvz1iT2xnn_9xkeY1mn_87aKHnpIJy3BAOPrqhD98)
 
 El ejemplo mantiene el nivel de abstracción en las responsabilidades. No muestra atributos, estructuras internas ni sentencias Java; esos detalles corresponden a otros modelos o al código de implementación.
 

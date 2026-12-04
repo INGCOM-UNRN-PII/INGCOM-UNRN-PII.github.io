@@ -97,6 +97,8 @@ endif
 @enduml
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=VYyxDcJADAB7T-EyWSEpSEubgv6JHbD0eSPbzz4MkBmQyGKI7-jupNNNHsmibhkawDDzIlcxdM2ySFQaYbikLJQMKYX6CLJi93k3wefxykLqpx7jzgU7P_YeEIeZb-Jh6e-E6KEP4OyMXdEWnsuqtiVDNlNj_1VcCLiQrDBxobrlLw)
+
 ### Decisiones, alternativas múltiples y lazos
 
 `if (condición) then (etiqueta)` inicia una rama condicional. `elseif` agrega una condición; `else` define el caso alternativo y `endif` cierra la estructura. Las etiquetas entre paréntesis ayudan a identificar las salidas.
@@ -152,6 +154,8 @@ repeat while (¿es inválido?) is (sí) not (no)
 stop
 @enduml
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=VZAxTgNBDEX7OYXLmSvsFkRBFEjQ0lszVmI0a6_smeQ8HIAqB0BiLxZtsgjorOcn_y_vvKG1PtVwG8LwVOnABjqTYeblImPwM7d8hPjLUsjoBDGreK8NLQWAYd89owG90zRXtHGTjJzstDnPwpnRYIM_jjbD2_5VvRmu-ZlVyMdAUu4FgtFM2FbrhcggL5fCBx1X8IaVC_5hdxfOR64E8fuLHFhOy0flog8J2CH68plAtEEUTWF4VGksfT2iAhX_v6DpHHYkpU_1Cg)
 
 Un punto a revisar al leer el dibujo es que las alternativas del `switch` representan opciones diferentes, mientras que el `repeat` vuelve a pedir el código solo cuando la validación falla.
 
@@ -223,6 +227,8 @@ end fork
 stop
 @enduml
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=TY5BDoMwDATvfoXfARcknoDE3SShsprYyA6c8vgqtJW4rmZnd_JKVs-SoS0aWBvcAQyLZg5cydCSJ7tohLaw11SowbBS5kiG3jsj7GpvQBzWZLxzIMPIfqjwxp2LXwLpRSydm1X8zF3uJIFVko-QJOIteuzMWjYWMrx-5j_cFTtbef7zqgdMSeJZ8gc)
 
 La unión obliga a esperar a ambas verificaciones antes de confirmar. Si el diseño permitiera continuar al llegar la primera respuesta o cancelar una tarea, el modelo necesitaría otra estructura y condiciones más precisas.
 
@@ -329,6 +335,8 @@ partition "Persistencia" {
 stop
 @enduml
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=ZY89TgNBDEZ7n8JKTgBEAXabaIk2DQWioLdmrGAyf_J4IkURp-IIXAztQIfL7-l7tnfVSK3FAPUkqZBSRHImZ7ELXgFxInc6am7JP-WQFdfzZt7ODwvJ6ln_0pvH283dPSDuhWJO_n-tD3xCXwgLK_jKjouT76-EnrHmIE6seUBcP8vx3abQeHijIJ4UPVmuIyAOU6uOFPmDYwmkI3Dy2I1QSE1McsLVC2uVapyc0Kr_8is9KHMaDo10sSpX1jON_bJcYMfJtxh-AA)
 
 La agrupación deja visible la etapa de recepción y la partición identifica la responsabilidad de persistir. Los colores refuerzan la lectura, pero las etiquetas siguen comunicando el significado si la imagen se imprime en escala de grises.
 

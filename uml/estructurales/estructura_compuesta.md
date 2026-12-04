@@ -79,6 +79,8 @@ Cliente --> entrada : solicitud
 @enduml
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=VY7BbcMwDEXvmuLDdy-gQxEgG6QTMBIRMJBEg6JORabqCF0ssOs6zYngJ_keT93JfNQSjJNTuxXG9CnduRIyY-EsWfsE6uh7_BWARc2lgZsbZQpA0rpo4-aYkjY3LZTVIs6vZoP8G26gA2Wc5Cp2RDp8Xe6jOK3p411ivGgXVxONuLyaTbIO3-mUEnfdMfvXmOc_KyIyF75Rkp_vtpl287r0e4wIbp3qtdCdwyNQcjWci3BzDnvFPH8c_IiuRZL4yOHELY9ang)
+
 La caja exterior representa el clasificador y las cajas interiores sus roles. `entrada` está en el borde del sistema; `recibir`, `consultar` y `acceso` están en los bordes de las partes. La flecha del cliente indica el sentido de la solicitud en este ejemplo. La interacción podría tener una respuesta en sentido inverso.
 
 ## Sintaxis de PlantUML
@@ -124,6 +126,8 @@ repo - consulta : provee
 salida -- entrada : ensamblaje
 @enduml
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=TY5LDsIwDET3OYXVfXuALFClXgBxA9MYKSixg-OyQdwdEVSa5czTfOZqqLbl5FbJRZjYYFiFTSVhEPWwHGIArNBBeDmAImpQMcWA7t23KBWp0USjeLgcorV84REnNsWWj2ykN1wJhkW4bsnwTCEGqft481z_YppOfwAelB5bJCXXNsYeFZUnkfu9hXHch8EDccV8TXgnNxOHLacP)
 
 La interfaz `ConsultaPedidos` nombra el contrato compartido. La dependencia del controlador apunta al contrato que necesita; la unión con el repositorio indica la provisión. El conector entre puertos muestra la colaboración concreta entre roles. Para expresar una colaboración UML como tal, se puede añadir una forma `usecase "Procesar pedido" as colaboracion` y aclarar que su elipse representa una colaboración: su apariencia es una aproximación, no la elipse punteada normativa.
 

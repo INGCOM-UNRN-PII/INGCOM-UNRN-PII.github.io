@@ -64,6 +64,8 @@ servidor -right-> datos : JDBC / TCP
 @enduml
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=dY_BasMwEETv-orBOaftMQQjQh2HEhpIseldWNtGxpJAWotC8b8X5DQJgdxmlrfMzCayCjzaQTivCUU1GHJMBVREN2uUpaZkOpLyDDUUktE-ZCqezQ2GRb3avexq_Apgftl_HjLdJ4uypB_qRjbe1S6Z4J0lx1JmHFCBzZfqGEUixyo-9WpO6lUQwCSmuxrQBK3Yx0xldVvmWuLg2Qc0H-8ZtNk9KiMm8b9_Gcz3iZfyOnWNt7Y9NuJyuCBz-hr77WuFZ7TVUWzI6dEOfw)
+
 El alias después de `as` permite conectar elementos sin repetir su nombre visible. Las llaves anidan elementos; `#E8F0FE` cambia el color del servidor, no su significado UML. En una instalación con contenedores se podría anidar un entorno `<<executionEnvironment>>` llamado «Contenedor» dentro del servidor y ubicar allí la aplicación, indicando por separado la imagen utilizada.
 
 ## Sintaxis de PlantUML para despliegue
@@ -156,6 +158,8 @@ host --> db : JDBC
 almacen -- cfg
 @enduml
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=RVJBbhsxDLzzFYR6dh5gBEYSp0FbpKjR-NQbV-LuKtWKW0rr2C36qj6hHyukVZOThhySGo14kzJpXqYANsji0HyMmTVyNkgJ49IxRHGM5on15J1ozY-SMl5fOz55y7sdvnv0w5jvwsL4CxBJs-_JZjQ0z1cvtDa9kAJi7wOjsRJ7P1xdplAp2w-FkuBYi4RedOJUKedrl9LEaL5JpJr9KZEAceQzDRKbOuulkqkFgKhsM8WhXPn57x-3hLVikgIBcVaxnBKao1JHz_T_gfk1hN_gKFNHidHcU5Ymq4MfCy9lLsdEz02tlUCQMtnvaA4-rGJnX5OiNDCaW7WjP7UxFCayHIEGjhnNbTl4ZSqETpboSC9oHlTK16wj-xaAJXVoHrwdG1EQWAmBbfYSE5pHaSODZAYrMasENPsVNNkVA8fs8wXN-5i9I1c5XjHMrKlY_WVmffVJWgCBOg5ovrJdNElCWs4-eNLmS-ZzFijrhJvNbt2fLX44Hg9P8OZ15YqFuMXj_gC1rORch1v8dH-3h2YYbjZ1aW44umUK_wA)
 
 ## Resumen
 

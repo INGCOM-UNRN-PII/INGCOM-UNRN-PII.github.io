@@ -115,6 +115,8 @@ Aprobada --> [*]
 Rechazada --> [*]
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=VYuxCsIwFEX3fMUbtVDcHaQK_oCDS8jw7HvYQJuUm7SgXy9pqeJ2uPecJmVGnobedF6UdBjzi0RTCz9mH4OxlaO6PtElAiwRZoNlvYbZszAdSQuBrHCO6c69l5gcHQj69CmDsdubzS7leUR8rCkviL_7pm3H7_XHyjDfphi2cuZnbUujQaah_wA)
+
 ### Descripciones internas y estados compuestos
 
 El signo `:` después del nombre de un estado agrega una descripción o acción interna (`Procesando : entry / ...`). Para agrupar subestados se usa un bloque `state Nombre { ... }`; dentro, `[*]` inicia cada región y `--` separa regiones ortogonales. Las actividades `entry /`, `do /` y `exit /` se escriben como líneas descriptivas asociadas al estado compuesto.
@@ -162,6 +164,8 @@ state Procesando {
 Procesando --> Suspendido : pausar
 Suspendido --> Procesando : reanudar
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=ZZExSwQxEIX7_IpX6sGx_RVyjVYWomCzXDEkg45kk2UyEQ_xv8vu7XIb7Yb3vrx5Q47FSK0O0b1LYPAw2hmBi1cZTXJy_e6E_f4OT5o9F0ohu-uIAziZntFBknghfeY3Kab55rbFQkaH8aLoYzb-C_CXGDp4Vm1SipHxZju-HbCWeqUoYe6E6zw79x_sqy3Zn7Ol6H1WZW_59I9_oBilhSVt8U3gxC8NlwXGOkgidWiMCex30-s1flV-tsdP4kstI6dwqTBSLaRuo7U_gAOUKdVA6o6cQh3iLw)
 
 En PlantUML también se puede declarar un estado compuesto como `state Nombre { ... }` aunque no se agreguen acciones. Una descripción breve, por ejemplo `Estado : texto`, es útil para aclarar el propósito sin crear otro subestado.
 
@@ -241,6 +245,8 @@ Union --> Activo : sincronizar
 Salida --> [*]
 :::
 
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=ZZFNbttADIX3PAXXAXwBwRCSpga6yMJo0WwEL9gZ2mYjcQQOVcQJevdiJEWR0NVw3vdI8Oc-O5kPXQtXiYzc9X7DyDmY9C5JITs540HdKBLu96xut2MS9bqe4Q9qZWKv4lt0aDkESYr7fbgmCbyQL3IeLNAMz8leFvRTJ_F3Eq1rmNWH4PIn4TsgNncn3O1qfOLggxHgRzSqh9L8-KswUPdLyABX6ioTK7wMZHF07Har0o9JOTjFBPgZj-Qr57AIFfZske2gLQUG3NJNIazQOAw9Gxn8BfhYaTHNs1UoKqH0OwuFHWnIpdG-vAbT9zOp-XYqcyZ10WGbuSy_8K5v2clgEYtjvlyFTRY9skZhdc6nrWt9qgqbK93W1jUt7mc2OUsgjek_9p0vkt1GtvKNbLp6hekFVrYNatPlSbInmITN5rJosKTyRgbzWIU3dye4Z41D1_4D)
+
 Para representar una forma abreviada de historial, las líneas relevantes son:
 
 ```{code} plantuml
@@ -296,6 +302,8 @@ note right of EnEspera
   el comienzo del trabajo.
 end note
 :::
+
+[Abrir y editar en dibu-web](https://ingcom-unrn.github.io/dibu-web/#z=RY5BasNADEX3c4oP3QXcA3RRQoO76gVK6ELxKLGCRjIzckNz-uAEpzuh9_X0ty2oxlw0jZIZXKb4Q-Y2VJlC3NJ-84Mu-8W6d_TWt4krpXVAV-U0xh3t5tocbxCTQaimdbMef4qRypXyEgquRYxqakHBTzFevhbfh878JA_LA3yzql-SeTDun-HH_1ZAr-BftvC1BUY6iEoskBWDF2G7OjIrotKBzv6a2DIWZdqy5bnoDQ)
 
 ## Del modelo UML al patrón State en Java
 
