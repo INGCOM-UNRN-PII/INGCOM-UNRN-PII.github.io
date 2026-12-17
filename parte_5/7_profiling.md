@@ -388,6 +388,29 @@ Un Flame Graph es la mejor forma de entender dónde se va el tiempo en un sistem
 Buscá "mesetas" anchas en los niveles superiores (las que no tienen nada arriba). Esos son los métodos que están quemando CPU directamente ("On-CPU hot spots"). Si una caja es muy ancha pero tiene muchas cajas arriba, es solo un intermediario (como `run()` o `main()`).
 :::
 
+La {numref}`fig-flame-graph-ejemplo` muestra un ejemplo simplificado donde `main()` concentra el 100 % de las muestras de pila, pero el tiempo efectivo de CPU se reparte entre `ordenar()`, `filtrar()` y `escribir()`.
+
+:::{dibu}
+:caption: Flame Graph simplificado mostrando la proporción de muestras de CPU por marco de pila.
+:label: fig-flame-graph-ejemplo
+:width: 88%
+
+type: flame_graph
+root:
+  name: "main()"
+  pct: 100
+  children:
+    - name: "procesar()"
+      pct: 70
+      children:
+        - {name: "ordenar()", pct: 45}
+        - {name: "filtrar()", pct: 25}
+    - name: "escribir()"
+      pct: 30
+:::
+
+Al leer de abajo hacia arriba, `procesar()` aparece ancho porque delega en sus hijos; el verdadero cuello de botella (*hot spot*) es la meseta superior de `ordenar()` con el 45 % del tiempo total de CPU.
+
 ---
 
 ## 8. Profiling de Memoria: El fantasma en la máquina

@@ -212,6 +212,23 @@ $$I(\text{Queue}) : \forall q, \; \text{size}(q) \geq 0 \land (\text{isEmpty}(q)
 | `enqueue(q, e)` | ninguna | elemento agregado al final; $\text{isEmpty}(\text{result}) = \text{false}$ | $O(1)$ amortizado tiempo, $O(1)$ amortizado espacio |
 | `dequeue(q)` | ninguna | si vacía, resultado = empty; sino, primer elemento removido | $O(1)$ amortizado tiempo, $O(1)$ amortizado espacio |
 | `front(q)` | $\text{isEmpty}(q) = \text{false}$ | devuelve elemento al frente | $O(1)$ tiempo, $O(1)$ espacio |
+
+Cuando se implementa `Queue` sobre un arreglo acotado sin desplazar elementos en cada `dequeue`, se utiliza un **búfer circular** con índice modular ({numref}`fig-tad-cola-circular-buffer`).
+
+:::{dibu}
+:caption: Implementación de Queue como cola circular sobre arreglo con índice modular.
+:label: fig-tad-cola-circular-buffer
+:width: 86%
+
+type: queue
+variant: circular_buffer
+values: [10, 20, 30]
+capacity: 6
+frontIndex: 2
+:::
+
+Observá que el primer elemento lógico (`10`) no necesita ubicarse en la posición `0`: al avanzar `frontIndex` y el índice de inserción módulo `capacity`, tanto `enqueue` como `dequeue` se mantienen en $O(1)$.
+
 La [](#fig-pila-cola-orden-extraccion) utiliza los mismos valores en ambas estructuras. `top` y `front` observan el próximo elemento a retirar. `pop` y `dequeue` producen el estado que queda después del retiro.
 
 :::{plantuml}
@@ -457,6 +474,21 @@ Todos los nodos están conectados en un ciclo cerrado.
 | `get(l, i)` | ninguna (índices envolventes) | devuelve elemento; $i \bmod \text{size}$ si $i \geq \text{size}$ | $O(n)$ tiempo (búsqueda desde inicio), $O(1)$ espacio |
 | `insertAt(l, i, e)` | ninguna | elemento insertado; ciclo preservado | $O(n)$ tiempo (búsqueda + inserción), $O(1)$ espacio |
 | `removeAt(l, i)` | $\text{isEmpty}(l) = \text{false}$ | elemento removido; ciclo preservado | $O(n)$ tiempo (búsqueda + remoción), $O(1)$ espacio |
+
+La {numref}`fig-tad-lista-circular-memoria` ilustra los enlaces en memoria de una lista circular de tres nodos, donde el puntero `sig` del último nodo apunta nuevamente a `HEAD`.
+
+:::{dibu}
+:caption: Representación en memoria de una CircularLinkedList de tres nodos sin terminación nula.
+:label: fig-tad-lista-circular-memoria
+:width: 90%
+
+type: linked_list
+variant: circular
+values: ["a", "b", "c"]
+:::
+
+Al no existir un puntero `NULL` de cierre, cualquier recorrido debe detenerse comparando contra la dirección de `HEAD` (o contando `size` pasos) para evitar lazos infinitos.
+
 La [](#fig-tad-lista-enlazada-circular) muestra por qué el acceso modular vuelve al inicio. Después de visitar `c`, el siguiente enlace llega a `a`.
 
 :::{plantuml}

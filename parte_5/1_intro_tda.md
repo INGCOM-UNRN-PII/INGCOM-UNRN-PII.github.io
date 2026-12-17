@@ -239,6 +239,28 @@ La separación entre TAD e implementación permite comparar alternativas de form
 | Localidad de referencia | mejor | peor |
 | Capacidad fija | posible | no natural |
 
+Las {numref}`fig-pila-representacion-arreglo` y {numref}`fig-pila-representacion-enlazada` muestran cómo la misma secuencia lógica `[10, 20, 30]` toma formas muy distintas en memoria según la representación elegida.
+
+:::{dibu}
+:caption: TAD Pila implementado sobre un arreglo contiguo con tope explícito.
+:label: fig-pila-representacion-arreglo
+:width: 62%
+
+type: stack
+values: [10, 20, 30]
+:::
+
+:::{dibu}
+:caption: El mismo TAD Pila implementado mediante nodos enlazados en memoria.
+:label: fig-pila-representacion-enlazada
+:width: 84%
+
+type: linked_list
+values: [30, 20, 10]
+:::
+
+Desde la perspectiva del cliente, ambas implementaciones responden exactamente igual a `apilar`, `desapilar` y `tope`; la diferencia reside únicamente en el costo temporal, el uso de memoria y la localidad espacial.
+
 Las dos implementaciones sirven para el mismo TAD. Lo que cambia no es la definición del problema, sino:
 
 - el costo de ciertas operaciones,

@@ -156,6 +156,18 @@ Para tener intuición sobre qué significa cada cota en la práctica, conviene c
 5. **$O(n^2)$ (Cuadrática):** El costo crece con el cuadrado del tamaño. Suele aparecer cuando hay bucles anidados procesando la misma colección.
    - *Ejemplo:* Comparar todos contra todos para encontrar pares duplicados. Si la entrada se multiplica por 10, el tiempo se multiplica por 100.
 
+La {numref}`fig-curvas-complejidad-asintotica` compara el ritmo de crecimiento de estas familias al aumentar el tamaño de la entrada $n$.
+
+:::{dibu}
+:caption: Crecimiento comparado de las clases de complejidad asintótica más frecuentes.
+:label: fig-curvas-complejidad-asintotica
+:width: 88%
+
+type: complexity
+:::
+
+Notá cómo $O(n^2)$ se dispara rápidamente respecto de $O(n \log n)$ y $O(n)$, mientras que $O(\log n)$ permanece casi plano incluso cuando la entrada crece varios órdenes de magnitud.
+
 Conviene no olvidar que:
 
 - $O(n)$ no significa “siempre hace exactamente $n$ operaciones”,
@@ -398,6 +410,21 @@ public void agregar(int valor) {
 ```
 
 El análisis amortizado no niega el costo caro. Lo ubica correctamente dentro de una secuencia larga de operaciones para demostrar que, a la larga, el sistema no se degrada.
+
+La {numref}`fig-vector-dinamico-capacidad` muestra un instante intermedio de este proceso: el arreglo tiene capacidad reservada para `8` elementos y `5` posiciones ocupadas, permitiendo tres inserciones más en $O(1)$ antes del próximo redimensionamiento.
+
+:::{dibu}
+:caption: Estado de un arreglo dinámico con cinco elementos ocupados y capacidad reservada de ocho.
+:label: fig-vector-dinamico-capacidad
+:width: 88%
+
+type: array
+variant: dynamic_array
+values: [10, 20, 30, 40, 50]
+capacity: 8
+:::
+
+Las celdas libres funcionan como colchón amortizado: cada inserción barata hasta llenar la capacidad acumula el crédito necesario para costear la copia al duplicar el tamaño.
 
 ### Qué no demuestra el costo amortizado
 

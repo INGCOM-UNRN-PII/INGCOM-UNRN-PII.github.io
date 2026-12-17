@@ -254,6 +254,32 @@ $$\text{isEmpty}(\text{push}(s, x)) = \text{false}$$
 
 Estos seis axiomas **definen completamente** el comportamiento de una pila de enteros, sin especificar si vas a usar un arreglo, una lista enlazada, o cualquier otra estructura.
 
+La {numref}`fig-tad-pila-especificacion-algebraica` resume en una sola vista la signatura, las operaciones y los axiomas que caracterizan al TDA `Stack`.
+
+:::{dibu}
+:caption: Especificación algebraica del TDA Stack (sorts, operaciones y axiomas).
+:label: fig-tad-pila-especificacion-algebraica
+:width: 88%
+
+type: adt
+variant: algebraic_contract
+name: "Stack"
+operations:
+  - "empty(): Stack"
+  - "push(Stack, Z): Stack"
+  - "pop(Stack): Stack"
+  - "top(Stack): Z"
+  - "isEmpty(Stack): Bool"
+axioms:
+  - "pop(empty()) = empty()"
+  - "pop(push(s, x)) = s"
+  - "top(push(s, x)) = x"
+  - "isEmpty(empty()) = true"
+  - "isEmpty(push(s, x)) = false"
+:::
+
+Observá que en esta especificación no aparece ningún detalle de representación (ni arreglos ni punteros): cualquier estructura que satisfaga estas ecuaciones es una implementación válida del TDA.
+
 ## TDAs Básicos: Element, Boolean, Natural, Integer, Decimal
 
 Antes de especificar TDAs complejos como pilas o colas, es fundamental formalizar los tipos de datos elementales que usaremos como bloques de construcción. Estos TDAs básicos son los "ladrillos" sobre los cuales se construyen todas las estructuras de datos más sofisticadas.

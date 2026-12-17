@@ -207,6 +207,23 @@ Es una referencia a la metadata de la clase en el **Metaspace**. Cuando llamás 
 - Si usás `-XX:+UseCompressedClassPointers`, este puntero mide solo 4 bytes, permitiendo que la cabecera total sea de 12 bytes. 
 - Debido a la **Alineación de 8 bytes**, un objeto vacío (`new Object()`) ocupará 16 bytes en RAM (12 de header + 4 de padding).
 
+La {numref}`fig-hotspot-object-layout-bytes` desglosa byte a byte un objeto de 16 bytes en HotSpot (64 bits con Compressed Oops) que contiene un único campo `int`.
+
+:::{dibu}
+:caption: Distribución exacta en bytes de un objeto Java en HotSpot (Mark Word, Klass Pointer y campo int).
+:label: fig-hotspot-object-layout-bytes
+:width: 90%
+
+type: byte_layout
+title: "Objeto Java de 16 bytes (HotSpot 64-bit, Compressed Oops)"
+fields:
+  - {name: "Mark Word", size: 8, value: 1}
+  - {name: "Klass Ptr", size: 4, value: 16}
+  - {name: "edad (int)", size: 4, value: 25}
+:::
+
+Observá que de los 16 bytes reservados en el heap, 12 corresponden a metadatos del encabezado y solo 4 al dato útil (`edad`). Cuando almacenás millones de objetos pequeños (como `Integer` en un `ArrayList<Integer>`), este overhead multiplica el consumo de RAM y reduce drásticamente cuántos datos caben en cada línea de caché de 64 bytes.
+
 ```{mermaid}
 graph TD
     subgraph "Objeto en el Heap (64-bit)"

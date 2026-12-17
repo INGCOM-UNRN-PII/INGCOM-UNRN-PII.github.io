@@ -86,6 +86,21 @@ $$\text{subsetEq}(s_1, s_2) = \text{true} \iff \forall e,\ \text{contains}(s_1, 
 **Axioma 8 (igualdad por contenido).**
 $$s_1 = s_2 \iff \forall e,\ \text{contains}(s_1, e) = \text{contains}(s_2, e)$$
 
+La {numref}`fig-tad-set-venn` ilustra dos conjuntos $A$ y $B$ con un elemento compartido (`3`), reflejando que un `Set` se caracteriza exclusivamente por la pertenencia de sus elementos y no por su orden.
+
+:::{dibu}
+:caption: Diagrama de Venn de dos conjuntos A y B con intersección no vacía.
+:label: fig-tad-set-venn
+:width: 68%
+
+type: venn
+sets:
+  - {label: "A", elements: [1, 2, 3]}
+  - {label: "B", elements: [3, 4, 5]}
+:::
+
+Operaciones como `union`, `intersection` y `difference` se definen directamente sobre esta relación de pertenencia: el `3` aparece una sola vez en la unión por la idempotencia de `add`.
+
 ### Variantes comunes
 
 | Variante | Rasgo distintivo | Que suele cambiar en el contrato |
@@ -189,6 +204,20 @@ Los axiomas esenciales son:
 
 Con eso alcanza para enseñar el contrato semantico sin sumar complejidad accidental. Es la version mas util cuando queres conectar algebra de TDAs con estructuras de mapas concretas.
 
+La {numref}`fig-tad-dictionary-hash` muestra una realización concreta del TDA `Dictionary` mediante tabla hash, donde cada clave se ubica en un bucket determinado por la función de dispersión.
+
+:::{dibu}
+:caption: Realización del TDA Dictionary mediante tabla hash con buckets y resolución de colisiones.
+:label: fig-tad-dictionary-hash
+:width: 88%
+
+type: hash_table
+size: 5
+keys: [12, 22, 7, 15]
+:::
+
+Desde el contrato del TDA, el cliente solo observa `put`, `lookup` y `remove`; la tabla hash es una decisión de implementación que busca acercar esas operaciones a tiempo promedio $O(1)$.
+
 ## TDA Tree
 
 Un arbol representa una estructura jerarquica con una raiz y subarboles. La especificacion cambia segun si el arbol es general, binario o binario de busqueda.
@@ -262,6 +291,25 @@ Los axiomas que conviene conservar son:
 5. `height` toma el maximo de las alturas de sus hijos mas uno.
 
 Con esa base se puede escalar despues hacia arboles de busqueda, heaps o arboles balanceados sin cambiar la idea central del contrato.
+
+La {numref}`fig-tad-tree-binario` muestra un árbol binario con raíz `50`, dos subárboles y tres hojas (`20`, `40`, `70`), permitiendo verificar directamente los axiomas de `size` ($5$) y `height`.
+
+:::{dibu}
+:caption: Árbol binario de ejemplo para verificar raíz, subárboles, hojas, tamaño y altura.
+:label: fig-tad-tree-binario
+:width: 70%
+
+type: tree
+root:
+  value: 50
+  left:
+    value: 30
+    left: {value: 20}
+    right: {value: 40}
+  right: {value: 70}
+:::
+
+Cada subárbol cumple a su vez el mismo contrato recursivo de `Tree`, lo que explica por qué observadores como `size` y `height` se definen de manera natural por inducción estructural.
 
 ## TDA Graph
 
@@ -343,6 +391,24 @@ El contrato minimo deberia dejar claros estos puntos:
 5. `adjacent` es simetrica porque el grafo es no dirigido.
 
 Eso alcanza para enseñar conectividad, recorrido y razonamiento sobre incidencia sin mezclar pesos ni orientacion. Si despues queres agregar direccion o ponderacion, la simplificacion sirve como punto de partida limpio.
+
+La {numref}`fig-tad-graph-ejemplo` representa un grafo ponderado de cuatro vértices, donde pueden leerse directamente el orden ($|V| = 4$), la adyacencia entre pares y el grado de cada vértice.
+
+:::{dibu}
+:caption: Grafo ponderado de cuatro vértices ilustrando adyacencia, pesos y grado.
+:label: fig-tad-graph-ejemplo
+:width: 72%
+
+type: graph
+nodes: [A, B, C, D]
+edges:
+  - {from: A, to: B, weight: 4}
+  - {from: A, to: C, weight: 2}
+  - {from: B, to: D, weight: 5}
+  - {from: C, to: D, weight: 1}
+:::
+
+A partir de esta misma representación abstracta se construyen algoritmos de recorridos (BFS/DFS), conectividad y caminos mínimos sin acoplar la especificación a matrices o listas de adyacencia.
 
 ## Resumen
 
