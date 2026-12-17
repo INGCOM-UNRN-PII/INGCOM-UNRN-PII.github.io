@@ -597,6 +597,33 @@ else Error de acceso
 end
 :::
 
+En memoria, el encadenamiento de excepciones forma una cadena de referencias a través del atributo `cause`, tal como ilustra la {numref}`fig-encadenamiento-excepciones-heap`.
+
+:::{dibu}
+:caption: Encadenamiento en el heap: RepositorioException conserva la referencia a su causa SQLException.
+:label: fig-encadenamiento-excepciones-heap
+:width: 86%
+
+type: object_heap
+frames:
+  - function: buscar
+    vars:
+      - {name: traducida, type: RepositorioException, ref: R}
+objects:
+  - id: R
+    type: RepositorioException
+    fields:
+      - {name: message, type: String, value: "Error al buscar usuario"}
+      - {name: cause, type: Throwable, ref: S}
+  - id: S
+    type: SQLException
+    fields:
+      - {name: message, type: String, value: "Connection refused"}
+      - {name: cause, type: Throwable, ref: null}
+:::
+
+Esta estructura permite que las capas superiores capturen un tipo de dominio estable (`RepositorioException`) sin perder el diagnóstico técnico original (`SQLException`) accesible mediante `getCause()`.
+
 ### Accediendo a la Causa
 
 El código que maneja puede acceder a toda la cadena:

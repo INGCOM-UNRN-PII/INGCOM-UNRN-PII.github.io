@@ -988,6 +988,20 @@ Una regla mnemotécnica importante:
 - **Producer Extends** (`? extends T`): Si la colección **produce** (lee) datos de tipo T
 - **Consumer Super** (`? super T`): Si la colección **consume** (escribe) datos de tipo T
 
+La {numref}`fig-varianza-genericos-pecs` resume en un solo esquema la invariancia por defecto, la covarianza con `? extends` y la contravarianza con `? super` para la jerarquía `Gato <: Animal`.
+
+:::{dibu}
+:caption: Comparación entre invariancia, covarianza (? extends) y contravarianza (? super) en genéricos de Java.
+:label: fig-varianza-genericos-pecs
+:width: 90%
+
+type: generics_variance
+base: Animal
+sub: Gato
+:::
+
+El diagrama hace explícito por qué `List<Gato>` no es subtipo de `List<Animal>`, y cómo los comodines restauran la relación de subtipado restringiendo la operación insegura (escritura en productores, lectura tipada en consumidores).
+
 ```java
 public class Copiar {
     /**

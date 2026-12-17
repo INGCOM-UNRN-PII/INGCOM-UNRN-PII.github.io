@@ -888,6 +888,42 @@ Si los jugadores fueran robots creados específicamente para ese equipo y destru
 En la práctica, la diferencia entre composición y agregación a veces es sutil y depende del contexto del dominio. Lo importante es **documentar la decisión** y ser consistente.
 :::
 
+En términos de memoria, la diferencia se ve directamente en las referencias que sobreviven cuando desaparece el contenedor ({numref}`fig-composicion-vs-agregacion-heap`).
+
+:::{dibu}
+:caption: Ciclo de vida en memoria: en composición (Auto/Motor) la parte cae con el todo; en agregación (Curso/Estudiante) sobrevive por otra referencia.
+:label: fig-composicion-vs-agregacion-heap
+:width: 88%
+
+type: object_heap
+variant: gc
+frames:
+  - function: main
+    vars:
+      - {name: auto, type: Auto, ref: null}
+      - {name: curso, type: Curso, ref: null}
+      - {name: ana, type: Estudiante, ref: E}
+objects:
+  - id: A
+    type: Auto
+    fields:
+      - {name: motor, type: Motor, ref: M}
+  - id: M
+    type: Motor
+    fields:
+      - {name: hp, type: int, value: 120}
+  - id: C
+    type: Curso
+    fields:
+      - {name: alumno, type: Estudiante, ref: E}
+  - id: E
+    type: Estudiante
+    fields:
+      - {name: nombre, type: String, value: "Ana"}
+:::
+
+Cuando se pierden las referencias a `auto` y `curso`, `Motor` queda inalcanzable junto con `Auto` (ciclo de vida acoplado), mientras que `Estudiante` permanece vivo porque la variable `ana` todavía lo referencia desde fuera del `Curso`.
+
 ---
 
 (patron-todo-parte)=

@@ -259,6 +259,21 @@ public class EjemploArrayList {
 | `remove(index)` | O(n) | Debe desplazar elementos |
 | `contains(elemento)` | O(n) | Búsqueda lineal |
 
+La {numref}`fig-arraylist-capacidad-size` muestra cómo `ArrayList` mantiene separados su tamaño lógico (`size`) y la capacidad reservada en su arreglo interno (`capacity`).
+
+:::{dibu}
+:caption: Arreglo interno de un ArrayList con tres elementos ocupados y tres celdas libres reservadas.
+:label: fig-arraylist-capacidad-size
+:width: 84%
+
+type: array
+variant: dynamic_array
+values: ["Manzana", "Pera", "Uva"]
+capacity: 6
+:::
+
+Mientras `size < capacity`, agregar al final escribe directamente en la primera celda libre en tiempo $O(1)$. Recién cuando el arreglo interno se llena, `ArrayList` reserva un nuevo arreglo más grande y copia los elementos existentes.
+
 (linkedlist-java)=
 #### LinkedList
 
@@ -296,6 +311,20 @@ public class EjemploLinkedList {
 | Acceso frecuente por índice | `ArrayList` |
 | Muchas inserciones/eliminaciones al inicio | `LinkedList` |
 | Caso general | `ArrayList` (más eficiente en memoria) |
+
+A diferencia de `ArrayList`, `LinkedList` no almacena sus elementos de manera contigua: cada elemento vive en un nodo con enlaces al anterior y al siguiente ({numref}`fig-linkedlist-doble-nodos`).
+
+:::{dibu}
+:caption: Estructura interna doblemente enlazada de LinkedList con enlaces anterior y siguiente.
+:label: fig-linkedlist-doble-nodos
+:width: 90%
+
+type: linked_list
+variant: doubly
+values: ["Tarea 1", "Tarea 2", "Tarea 3"]
+:::
+
+Esta organización permite insertar o quitar en los extremos en tiempo $O(1)$ actualizando solo referencias, pero obliga a recorrer nodos secuencialmente para acceder por índice ($O(n)$).
 
 ---
 
@@ -838,6 +867,21 @@ productos.add(new Producto("ABC", "Laptop diferente", 1600));
 
 System.out.println(productos.size());  // 1 (correcto)
 ```
+
+La {numref}`fig-hashmap-buckets-colision` muestra el recorrido interno de una colección basada en hash (`HashMap` / `HashSet`): primero `hashCode()` determina el bucket y, si hay colisión en ese bucket, `equals()` distingue si la clave ya existe o si corresponde encadenarla.
+
+:::{dibu}
+:caption: Distribución en buckets y resolución de colisiones con hashCode() y equals() en HashMap.
+:label: fig-hashmap-buckets-colision
+:width: 90%
+
+type: hash_table
+variant: java_hashmap
+size: 4
+keys: [12, 22, 7, 15]
+:::
+
+Si dos objetos son iguales según `equals()` pero devuelven distinto `hashCode()`, caerán en buckets diferentes y la colección nunca los comparará entre sí, rompiendo la unicidad del `Set` o las búsquedas en el `Map`.
 
 ---
 

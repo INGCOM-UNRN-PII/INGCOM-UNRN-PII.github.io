@@ -1157,6 +1157,44 @@ Rex --> Demo
 deactivate Rex
 :::
 
+Para ver por qué ocurre esta resolución, conviene mirar dos niveles complementarios: primero cómo conviven el tipo estático de la referencia y el tipo dinámico de la instancia en memoria ({numref}`fig-tipo-estatico-dinamico-memoria`), y luego cómo la tabla de métodos virtuales (*vtable*) selecciona la implementación exacta ({numref}`fig-vtable-despacho-dinamico`).
+
+:::{dibu}
+:caption: Referencia de tipo estático Animal apuntando a una instancia dinámica Perro en el heap.
+:label: fig-tipo-estatico-dinamico-memoria
+:width: 82%
+
+type: object_heap
+variant: java_oop
+frames:
+  - function: main
+    vars:
+      - {name: a, type: Animal, ref: P}
+objects:
+  - id: P
+    type: Perro
+    fields:
+      - {name: nombre, type: String, value: "Rex"}
+:::
+
+La variable `a` en el stack está tipada como `Animal` (tipo estático), pero su referencia apunta a un objeto `Perro` (tipo dinámico). Al invocar `a.hacerSonido()`, la JVM sigue el puntero de clase (`klass`) de la instancia hacia la tabla virtual correspondiente.
+
+:::{dibu}
+:caption: Resolución polimórfica mediante tabla de métodos virtuales (vtable) entre Animal y Perro.
+:label: fig-vtable-despacho-dinamico
+:width: 86%
+
+type: vtable
+classes:
+  - name: Animal
+    methods: [hacerSonido, comer]
+  - name: Perro
+    extends: Animal
+    methods: [hacerSonido]
+:::
+
+Observá que `Perro` hereda la entrada `comer` de `Animal`, pero reemplaza la entrada `hacerSonido` por su propia implementación. Así, el mismo sitio de llamada `a.hacerSonido()` despacha comportamientos distintos según la clase real del objeto en ejecución.
+
 (principio-sustitucion)=
 ### Principio de Sustitución de Liskov
 
