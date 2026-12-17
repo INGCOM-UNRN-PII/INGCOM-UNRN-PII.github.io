@@ -147,6 +147,36 @@ public static void main(String[] args) {
 }
 ```
 
+El criterio que usa el Garbage Collector para decidir si un objeto sigue vivo es la **alcanzabilidad** desde las raíces activas (*GC Roots*, como las variables en el Stack). La {numref}`fig-gc-islas-referencias` muestra que incluso dos objetos que se apuntan mutuamente quedan inalcanzables si ninguna raíz llega hasta ellos.
+
+:::{dibu}
+:caption: Alcanzabilidad desde GC Roots y recolección de una isla con referencias cíclicas.
+:label: fig-gc-islas-referencias
+:width: 86%
+
+type: object_heap
+variant: gc
+frames:
+  - function: main
+    vars:
+      - {name: activo, type: Nodo, ref: A}
+objects:
+  - id: A
+    type: Nodo
+    fields:
+      - {name: valor, type: int, value: 10}
+  - id: B
+    type: Nodo
+    fields:
+      - {name: siguiente, type: Nodo, ref: C}
+  - id: C
+    type: Nodo
+    fields:
+      - {name: siguiente, type: Nodo, ref: B}
+:::
+
+Aunque `B` y `C` mantienen una referencia mutua, no existe ningún camino desde el Stack que los alcance. El recolector marca ambos como inalcanzables y puede liberar su memoria sin intervención manual.
+
 (referencias-los-punteros-seguros-de-java)=
 ## Referencias: Los "Punteros Seguros" de Java
 

@@ -53,6 +53,26 @@ sumarTodos(1, 2, 3);
 sumarTodos(new int[]{1, 2, 3});  // Creando el arreglo explícitamente
 ```
 
+La {numref}`fig-varargs-memoria` muestra qué ocurre en memoria durante la invocación `sumarTodos(1, 2, 3)`.
+
+:::{dibu}
+:caption: Empaquetado implícito de argumentos varargs en un arreglo int[] en el heap.
+:label: fig-varargs-memoria
+:width: 82%
+
+type: object_heap
+frames:
+  - function: main
+    vars: []
+  - function: sumarTodos
+    params:
+      - {name: numeros, type: "int[]", ref: A}
+objects:
+  - {id: A, type: "int[]", elements: [1, 2, 3]}
+:::
+
+Aunque en el punto de llamada se escriban tres enteros sueltos, el compilador genera el código necesario para reservar un arreglo `int[]` en el heap y pasar su referencia al parámetro `numeros`. Por eso dentro del método podés recorrer `numeros` con un lazo `for-each` o consultar `numeros.length`.
+
 (restricciones)=
 ### Restricciones
 

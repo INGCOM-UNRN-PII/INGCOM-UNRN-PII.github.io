@@ -706,6 +706,27 @@ public static void ejemplo() {
 
 Una variable declarada en un bloque externo es visible en los bloques internos, pero no al revés. Esta regla se conoce como **anidamiento léxico** y es idéntica en C.
 
+La {numref}`fig-alcance-bloques-anidados` ilustra los ámbitos activos cuando la ejecución se encuentra dentro del bloque `if` del método `ejemplo`.
+
+:::{dibu}
+:caption: Ámbitos anidados durante la ejecución del bloque if en el método ejemplo.
+:label: fig-alcance-bloques-anidados
+:width: 78%
+
+type: scopes
+scopes:
+  - name: "ejemplo()"
+    kind: function
+    vars:
+      - {name: a, value: 1}
+  - name: "if (a > 0)"
+    kind: block
+    vars:
+      - {name: b, value: 2}
+:::
+
+Desde el ámbito interno del `if` se puede leer tanto `b` (local al bloque) como `a` (heredada del método). Al cerrar la llave del `if`, el ámbito interno desaparece junto con `b`, por lo que cualquier intento posterior de usarla produce un error de compilación.
+
 (parametros-como-variables-locales)=
 ### Parámetros como Variables Locales
 
@@ -863,6 +884,26 @@ Para `factorial(4)`, la pila crece así:
 5. `factorial(2)` retorna 2 * 1 = 2
 6. `factorial(3)` retorna 3 * 2 = 6
 7. `factorial(4)` retorna 4 * 6 = 24
+
+La {numref}`fig-arbol-llamadas-factorial` muestra la cadena de invocaciones recursivas generada por `factorial(4)` hasta alcanzar el caso base.
+
+:::{dibu}
+:caption: Árbol de llamadas recursivas de factorial(4) hasta el caso base.
+:label: fig-arbol-llamadas-factorial
+:width: 60%
+
+type: call_tree
+root:
+  call: "factorial(4)"
+  children:
+    - call: "factorial(3)"
+      children:
+        - call: "factorial(2)"
+          children:
+            - call: "factorial(1) → 1"
+:::
+
+Cada nivel del árbol corresponde a un nuevo *stack frame* apilado en memoria. Recién cuando `factorial(1)` devuelve `1`, los marcos pendientes pueden completar su multiplicación y liberarse en orden inverso.
 
 ```{code} java
 :caption: Recursión sin caso base - `StackOverflowError`

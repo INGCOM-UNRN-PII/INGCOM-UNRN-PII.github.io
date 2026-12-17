@@ -808,6 +808,24 @@ try {
 
 En C, cuando algo fallaba, a menudo solo tenías "Segmentation fault" sin ninguna pista de dónde ocurrió. El stack trace de Java es muchísimo más informativo.
 
+La {numref}`fig-excepcion-stack-unwinding` muestra cómo se desenrolla la pila cuando `metodoC` lanza `ArithmeticException` y ninguno de los métodos intermedios la captura hasta llegar al `try-catch` de `main`.
+
+:::{dibu}
+:caption: Desenrollado de la pila (stack unwinding) desde metodoC hasta el bloque catch en main.
+:label: fig-excepcion-stack-unwinding
+:width: 84%
+
+type: exception_flow
+exception: "ArithmeticException"
+frames:
+  - {function: main, catches: ["Exception"]}
+  - {function: metodoA}
+  - {function: metodoB}
+  - {function: metodoC, throws: "ArithmeticException"}
+:::
+
+Observá que los frames de `metodoB` y `metodoA` se descartan automáticamente porque no definen un manejador compatible; recién al llegar a `main` la propagación se detiene y ejecuta el bloque `catch`.
+
 :::{warning} No Usar Excepciones para Control de Flujo
 Dado el costo de las excepciones, **nunca** deben usarse para el control de flujo normal del programa. Las excepciones son para situaciones **excepcionales**, no para lógica ordinaria.
 

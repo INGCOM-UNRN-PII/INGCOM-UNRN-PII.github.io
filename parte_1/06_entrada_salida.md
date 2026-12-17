@@ -45,6 +45,18 @@ La clase `System` proporciona tres flujos predefinidos:
 
 3. **`System.in`** (entrada estándar): El canal para recibir datos del usuario (normalmente el teclado). Es un `InputStream` que procesa bytes crudos. Como trabajar con bytes es incómodo, normalmente se envuelve en clases de más alto nivel como `Scanner`. Equivale a `stdin` en C.
 
+La {numref}`fig-flujos-estandar-io` resume cómo el sistema operativo conecta estos tres canales con un proceso en ejecución.
+
+:::{dibu}
+:caption: Los tres flujos estándar conectados al programa en ejecución.
+:label: fig-flujos-estandar-io
+:width: 82%
+
+type: stream_io
+:::
+
+Notá que la salida normal (`stdout` / `System.out`) y la salida de error (`stderr` / `System.err`) viajan por canales independientes aunque por omisión ambos apunten a la pantalla; eso permite redirigir uno sin mezclar el otro.
+
 (que-es-un-bufer)=
 ### ¿Qué es un Búfer?
 
@@ -726,14 +738,20 @@ System.out.println("¡El nombre está vacío!");
 
 **Visualización del búfer:**
 
-```
-Entrada del usuario: "25\nJuan\n"
-                     ↑
-Después de nextInt():  Búfer contiene "\nJuan\n"
-                       ↑ cursor aquí
-Después de nextLine(): Búfer contiene "Juan\n"
-                       ↑ cursor aquí (leyó "" antes del primer \n)
-```
+La {numref}`fig-scanner-buffer-residual` muestra el contenido exacto del búfer de entrada justo después de que `nextInt()` consumió los dígitos `"25"` y dejó el cursor detenido sobre el salto de línea `\n`.
+
+:::{dibu}
+:caption: Estado del búfer de entrada de Scanner tras leer "25" con nextInt(), dejando el salto de línea residual.
+:label: fig-scanner-buffer-residual
+:width: 84%
+
+type: array
+variant: stream_buffer
+values: ["2", "5", "\\n", "J", "u", "a", "n", "\\n"]
+cursor: 2
+:::
+
+Como el cursor quedó en la posición `2` (sobre `\n`), la llamada inmediata a `nextLine()` consume únicamente ese salto de línea y devuelve la cadena vacía `""`, sin llegar nunca a leer `"Juan"`.
 
 :::{important} Regla de Oro del Scanner
 Si vas a leer una cadena con `nextLine()` después de haber usado `nextInt()`, `nextDouble()`, `next()`, o similar, debés llamar a `nextLine()` una vez extra para "limpiar" el salto de línea residual del búfer.

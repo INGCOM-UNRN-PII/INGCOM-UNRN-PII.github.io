@@ -1006,6 +1006,24 @@ public static void copiarArchivo(String origen, String destino) {
 Los recursos se cierran en **orden inverso** al que fueron declarados. En el ejemplo, primero se cierra `writer`, luego `reader`. Esto tiene sentido: si el writer depende del reader de alguna manera, querés cerrar el dependiente primero.
 :::
 
+La {numref}`fig-pipeline-io-cierre` ilustra una cadena típica de flujos envueltos y el orden inverso en que `try-with-resources` invoca `close()` al salir del bloque.
+
+:::{dibu}
+:caption: Tubería de flujos de lectura con buffering y cierre automático en orden inverso.
+:label: fig-pipeline-io-cierre
+:width: 88%
+
+type: io_pipeline
+stages:
+  - "datos.txt"
+  - "FileInputStream"
+  - "BufferedInputStream"
+  - "InputStreamReader"
+  - "BufferedReader"
+:::
+
+Cada capa envuelve a la anterior para agregar responsabilidad (acceso a archivo, búfer en memoria, decodificación de caracteres y lectura por líneas). Al finalizar el bloque `try`, los recursos se cierran desde la capa más externa hacia el origen para vaciar búferes y liberar el descriptor del sistema operativo sin pérdidas.
+
 (que-recursos-se-pueden-usar-con-try-with-resources)=
 ### ¿Qué recursos se pueden usar con try-with-resources?
 

@@ -811,6 +811,26 @@ for (int i = 1; i <= 5; i = i + 1) {
 // i=6: condición 6<=5 es false, termina el lazo
 ```
 
+La {numref}`fig-traza-lazo-for` resume esa misma ejecución en una tabla de traza, separando el valor de la variable de control, la evaluación de la condición y la salida producida en cada paso.
+
+:::{dibu}
+:caption: Tabla de traza iteración por iteración del lazo for de 1 a 5.
+:label: fig-traza-lazo-for
+:width: 72%
+
+type: trace_table
+columns: ["i", "i <= 5", "salida"]
+rows:
+  - ["1", "true", "1"]
+  - ["2", "true", "2"]
+  - ["3", "true", "3"]
+  - ["4", "true", "4"]
+  - ["5", "true", "5"]
+  - ["6", "false", "(fin)"]
+:::
+
+Prestá atención a la última fila: la variable `i` alcanza el valor `6` antes de que la condición resulte falsa. Construir una tabla de traza de este tipo ayuda a detectar errores de frontera (*off-by-one*) antes de compilar.
+
 ```{code} java
 :caption: Ejemplo de for con conteo descendente
 

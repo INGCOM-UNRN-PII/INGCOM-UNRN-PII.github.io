@@ -184,6 +184,24 @@ Los 8 tipos primitivos de Java organizados por categoría: enteros, punto flotan
 
 *El tamaño exacto de `boolean` no está especificado por la JVM; típicamente usa 1 byte por eficiencia de acceso a memoria.
 
+La {numref}`fig-byte-layout-primitivos` muestra el ancho fijo en bytes que Java garantiza para los cuatro tipos enteros principales, independientemente de la arquitectura del procesador.
+
+:::{dibu}
+:caption: Distribución fija en bytes de los tipos enteros primitivos en Java.
+:label: fig-byte-layout-primitivos
+:width: 88%
+
+type: byte_layout
+title: "Enteros primitivos en Java (15 bytes en total)"
+fields:
+  - {name: "byte", size: 1, value: 42}
+  - {name: "short", size: 2, value: 1000}
+  - {name: "int", size: 4, value: 100000}
+  - {name: "long", size: 8, value: 1000000}
+:::
+
+Observá que cada tipo ocupa un número constante de celdas de 1 byte (`byte`: 1, `short`: 2, `int`: 4, `long`: 8). A diferencia de C, ese diseño elimina la incertidumbre sobre el tamaño real de `int` o `long` al migrar código entre sistemas de 32 y 64 bits.
+
 (por-que-tantos-tipos-enteros)=
 ### ¿Por qué tantos tipos enteros?
 
@@ -519,6 +537,19 @@ La cantidad de bits en la mantisa limita la **precisión** (cuántos dígitos si
 Aquí viene un concepto **fundamental** que causa confusión a muchos programadores: la mayoría de los números decimales **no tienen representación binaria exacta**.
 
 Esto no es un bug de Java —es una limitación matemática de representar fracciones decimales en binario. El número 0.1 en decimal es una fracción infinita en binario, igual que 1/3 = 0.333... es infinito en decimal.
+
+La {numref}`fig-ieee754-cero-uno` descompone exactamente los 32 bits con los que `float` almacena `0.1f`.
+
+:::{dibu}
+:caption: Descomposición IEEE 754 de precisión simple (32 bits) del valor 0.1f.
+:label: fig-ieee754-cero-uno
+:width: 92%
+
+type: ieee754
+value: 0.1
+:::
+
+Como la expansión binaria de $0.1$ es periódica infinita, la mantisa de 23 bits debe truncar y redondear el valor. Ese pequeño error de representación se arrastra al operar aritméticamente y explica el resultado del ejemplo siguiente.
 
 ```{code} java
 :caption: Errores de precisión de punto flotante
@@ -1104,6 +1135,20 @@ Operan sobre valores `boolean` y devuelven `boolean`. Son fundamentales para con
 |:---:|:---:|
 | true | false |
 | false | true |
+
+La {numref}`fig-tabla-verdad-and` muestra la tabla de verdad generada para la conjunción lógica `A && B`, donde el resultado solo es verdadero cuando ambos operandos valen `1` (`true`).
+
+:::{dibu}
+:caption: Tabla de verdad de la conjunción lógica (A && B).
+:label: fig-tabla-verdad-and
+:width: 48%
+
+type: truth_table
+vars: [A, B]
+expr: "A AND B"
+:::
+
+Notá que en las dos primeras filas, donde `A` es `0` (`false`), el resultado ya queda fijado en `0` sin importar el valor de `B`. Esa propiedad es la base de la evaluación en cortocircuito que se analiza a continuación.
 
 ```{code} java
 :caption: Operadores lógicos
