@@ -319,6 +319,22 @@ void transferir(double monto, Cuenta destino) {
 }
 ```
 
+La {numref}`fig-contrato-transferencia-hoare` sintetiza este contrato en formato de terna de Hoare ($\{P\}\ S\ \{Q\}$), separando las obligaciones previas del llamador de las garantías finales del método.
+
+:::{dibu}
+:caption: Terna de Hoare (precondición, operación y postcondición) para Cuenta.transferir.
+:label: fig-contrato-transferencia-hoare
+:width: 84%
+
+type: contract_box
+title: "Cuenta.transferir(monto, destino)"
+pre: ["monto > 0", "monto <= saldo", "destino != null"]
+stmt: "this.saldo -= monto; destino.saldo += monto;"
+post: ["this.saldo == old(saldo) - monto", "destino.saldo == old(destino.saldo) + monto"]
+:::
+
+Si el cliente garantiza las tres precondiciones, el método queda obligado a cumplir ambas postcondiciones conservando el dinero total entre cuentas. Esta forma de especificar comportamiento enlaza directamente con los contratos de TAD de la Parte 5.
+
 (postcondiciones-excepcionales)=
 ### Postcondiciones Excepcionales
 

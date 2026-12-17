@@ -135,6 +135,19 @@ O --> C: OK
 deactivate O
 :::
 
+El cuidador suele administrar los mementos como una pila LIFO ({numref}`fig-memento-pila-historial`): cada guardado apila una instantánea y cada operación *deshacer* desapila la más reciente.
+
+:::{dibu}
+:caption: Historial de instantáneas administrado como pila LIFO en el patrón Memento.
+:label: fig-memento-pila-historial
+:width: 68%
+
+type: stack
+values: ["v1: Hola", "v2: Hola mundo", "v3: Hola mundo!"]
+:::
+
+Al invocar deshacer, el cuidador extrae `"v3: Hola mundo!"` del tope y se lo entrega al originador para restablecer el estado anterior sin exponer su representación interna.
+
 ## Ejemplos
 
 ```java

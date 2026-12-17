@@ -272,6 +272,35 @@ A --> C: 3.60
 deactivate A
 :::
 
+En memoria, la composición de decoradores forma una cadena de referencias donde cada objeto envuelve al siguiente ({numref}`fig-decorator-memoria-runtime`).
+
+:::{dibu}
+:caption: Cadena de envoltorios en el heap para new Azucar(new Leche(new Cafe())).
+:label: fig-decorator-memoria-runtime
+:width: 90%
+
+type: object_heap
+frames:
+  - function: main
+    vars:
+      - {name: bebida, type: Bebida, ref: A}
+objects:
+  - id: A
+    type: Azucar
+    fields:
+      - {name: bebidaDecorada, type: Bebida, ref: L}
+  - id: L
+    type: Leche
+    fields:
+      - {name: bebidaDecorada, type: Bebida, ref: C}
+  - id: C
+    type: Cafe
+    fields:
+      - {name: costoBase, type: double, value: 3.0}
+:::
+
+Cada decorador implementa la misma interfaz `Bebida` y delega en `bebidaDecorada`. Por eso el cliente interactúa con una sola referencia sin saber cuántos envoltorios hay encadenados.
+
 ## Ejemplos
 
 ### Ejemplo 1: Streams de Entrada

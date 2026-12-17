@@ -131,6 +131,29 @@ deactivate S
 C -> I: operacion()
 :::
 
+En tiempo de ejecución, la consecuencia clave de Singleton es que cualquier variable local que invoque `getInstancia()` recibe la misma referencia hacia un único objeto en el heap ({numref}`fig-singleton-memoria-runtime`).
+
+:::{dibu}
+:caption: Dos referencias distintas apuntando a la única instancia Singleton en el heap.
+:label: fig-singleton-memoria-runtime
+:width: 82%
+
+type: object_heap
+variant: java_oop
+frames:
+  - function: main
+    vars:
+      - {name: db1, type: DatabaseConnector, ref: DB}
+      - {name: db2, type: DatabaseConnector, ref: DB}
+objects:
+  - id: DB
+    type: DatabaseConnector
+    fields:
+      - {name: url, type: String, value: "jdbc:pg://db"}
+:::
+
+Como `db1` y `db2` comparten la misma dirección de memoria (`db1 == db2`), toda mutación realizada a través de una variable es inmediatamente visible desde la otra. Esa propiedad explica tanto su utilidad como el riesgo de acoplamiento oculto en pruebas unitarias.
+
 ## Ejemplos
 
 ```java

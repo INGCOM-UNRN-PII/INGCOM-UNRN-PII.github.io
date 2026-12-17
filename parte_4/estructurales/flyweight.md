@@ -261,6 +261,41 @@ B -> A: new Arbol(tipo, x, y, z, h)
 B -> B: arboles.add(arbol)
 :::
 
+La ganancia de memoria del patrón se ve claramente al inspeccionar el heap ({numref}`fig-flyweight-memoria-runtime`): múltiples instancias `Arbol` almacenan solo sus coordenadas extrínsecas y comparten una única instancia `TipoArbol`.
+
+:::{dibu}
+:caption: Dos instancias Arbol con estado extrínseco propio compartiendo un único Flyweight TipoArbol.
+:label: fig-flyweight-memoria-runtime
+:width: 88%
+
+type: object_heap
+frames:
+  - function: main
+    vars:
+      - {name: a1, type: Arbol, ref: A1}
+      - {name: a2, type: Arbol, ref: A2}
+objects:
+  - id: A1
+    type: Arbol
+    fields:
+      - {name: x, type: int, value: 10}
+      - {name: y, type: int, value: 20}
+      - {name: tipo, type: TipoArbol, ref: T}
+  - id: A2
+    type: Arbol
+    fields:
+      - {name: x, type: int, value: 35}
+      - {name: y, type: int, value: 12}
+      - {name: tipo, type: TipoArbol, ref: T}
+  - id: T
+    type: TipoArbol
+    fields:
+      - {name: nombre, type: String, value: "Pino"}
+      - {name: color, type: String, value: "Verde"}
+:::
+
+Como `TipoArbol` es inmutable y compartido, los datos pesados (texturas, modelos) se alojan una sola vez en lugar de duplicarse en cada árbol del bosque.
+
 ## Ejemplos
 
 ### Ejemplo 1: Editor de Texto (Caracteres)
