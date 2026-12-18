@@ -262,6 +262,6 @@ site:
     logo: ./images/unrn-p2_big.svg
     style: ./resources/footer.css
     favicon: favicon.ico
-    analytics_google: G-9RP507HWPW
+    analytics_google: G-7P4NTLK4XN
   parts:
     footer: footer.md
